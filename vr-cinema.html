@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no" />
+  <title>Larp Anime VR Cinema</title>
+  <meta name="description" content="Walk into the Larp Anime 3D VR cinema powered by Meta's Immersive Web SDK, pick a seat, browse shows on your seat controller, and zoom into the big screen." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&family=Space+Grotesk:wght@500..700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --vr-accent: #ff69b4;
+      --vr-accent-soft: rgba(255, 105, 180, 0.22);
+      --vr-surface: rgba(12, 12, 16, 0.88);
+      --vr-border: rgba(255, 255, 255, 0.14);
+      --vr-text: #f4f4f6;
+      --vr-muted: #9ca3af;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #07070b;
+      color: var(--vr-text);
+      font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+    }
+
+    #vr-stage {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #07070b;
+    }
+
+    #vr-stage canvas {
+      display: block;
+      width: 100% !important;
+      height: 100% !important;
+      outline: none;
+    }
+
+    /* Loading overlay */
+    #vr-loading {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      background: radial-gradient(circle at 50% 42%, #18141f 0%, #07070b 68%);
+      transition: opacity 0.35s ease, visibility 0.35s ease;
+    }
+
+    #vr-loading.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .vr-loader-ring {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 2.5px solid rgba(255, 255, 255, 0.14);
+      border-top-color: var(--vr-accent);
+      animation: vrSpin 0.85s linear infinite;
+    }
+
+    @keyframes vrSpin {
+      to { transform: rotate(360deg); }
+    }
+
+    .vr-loading-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .vr-loading-sub {
+      font-size: 12px;
+      color: var(--vr-muted);
+    }
+
+    /* Minimal Top Bar */
+    #vr-topbar {
+      position: fixed;
+      top: 16px;
+      left: 16px;
+      right: 16px;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+
+    .vr-brand-chip {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px;
+      border-radius: 12px;
+      background: var(--vr-surface);
+      border: 1px solid var(--vr-border);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+
+    .vr-brand-sep {
+      color: rgba(255, 255, 255, 0.25);
+      font-weight: 400;
+    }
+
+    .vr-brand-meta {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--vr-muted);
+    }
+
+    .vr-top-actions {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Bottom Collapsible Dock (Zero Center Occlusion, no backdrop-filter over WebGL) */
+    #vr-dock-wrap {
+      position: fixed;
+      left: 50%;
+      bottom: 18px;
+      transform: translateX(-50%);
+      z-index: 30;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      max-width: min(920px, 94vw);
+      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    #vr-dock-wrap.collapsed {
+      transform: translateX(-50%) translateY(calc(100% - 30px));
+    }
+
+    #vr-dock-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 28px;
+      padding: 0 14px;
+      border-radius: 10px 10px 0 0;
+      background: var(--vr-surface);
+      border: 1px solid var(--vr-border);
+      border-bottom: none;
+      color: var(--vr-muted);
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.15s ease, background 0.15s ease;
+    }
+
+    #vr-dock-toggle:hover {
+      color: #fff;
+      background: rgba(24, 24, 30, 0.96);
+    }
+
+    #vr-dock {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 10px;
+      border-radius: 14px;
+      background: var(--vr-surface);
+      border: 1px solid var(--vr-border);
+      overflow-x: auto;
+      max-width: min(920px, 94vw);
+      scrollbar-width: none;
+    }
+
+    #vr-dock::-webkit-scrollbar {
+      display: none;
+    }
+
+    .vr-btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      height: 36px;
+      padding: 0 13px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--vr-text);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .vr-btn:hover {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+
+    .vr-btn:active {
+      transform: scale(0.97);
+    }
+
+    .vr-btn:focus-visible {
+      outline: 2px solid var(--vr-accent);
+      outline-offset: 2px;
+    }
+
+    .vr-btn.primary {
+      background: var(--vr-accent);
+      border-color: transparent;
+      color: #0b0b0f;
+      font-weight: 700;
+    }
+
+    .vr-btn.primary:hover {
+      filter: brightness(1.08);
+    }
+
+    .vr-btn.active {
+      background: rgba(255, 255, 255, 0.94);
+      color: #0b0b0f;
+      border-color: transparent;
+    }
+
+    .vr-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .vr-dock-divider {
+      width: 1px;
+      height: 22px;
+      background: rgba(255, 255, 255, 0.12);
+      flex-shrink: 0;
+      margin: 0 2px;
+    }
+
+    #vr-hint {
+      position: fixed;
+      bottom: 84px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 20;
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.58);
+      pointer-events: none;
+      white-space: nowrap;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85);
+      transition: opacity 0.25s ease;
+    }
+
+    #vr-hint.hidden {
+      opacity: 0;
+    }
+
+    /* Quick Toast */
+    #vr-toast {
+      position: fixed;
+      top: 66px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-8px);
+      z-index: 60;
+      padding: 8px 14px;
+      border-radius: 10px;
+      background: rgba(16, 16, 22, 0.94);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      white-space: nowrap;
+    }
+
+    #vr-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Accessible Quick Catalog Drawer (toggled via Browse button) */
+    #vr-catalog-drawer {
+      position: fixed;
+      left: 50%;
+      bottom: 78px;
+      transform: translateX(-50%) translateY(16px);
+      z-index: 40;
+      width: min(820px, 94vw);
+      max-height: 54vh;
+      display: flex;
+      flex-direction: column;
+      border-radius: 16px;
+      background: rgba(11, 11, 15, 0.96);
+      border: 1px solid var(--vr-border);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+      overflow: hidden;
+    }
+
+    #vr-catalog-drawer.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .vr-drawer-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .vr-search-input {
+      flex: 1;
+      min-width: 0;
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #fff;
+      font-family: inherit;
+      font-size: 12px;
+      outline: none;
+    }
+
+    .vr-search-input:focus {
+      border-color: var(--vr-accent);
+    }
+
+    .vr-tabs {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 8px 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      overflow-x: auto;
+    }
+
+    .vr-tab {
+      padding: 5px 11px;
+      border-radius: 8px;
+      border: none;
+      background: transparent;
+      color: var(--vr-muted);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .vr-tab.active {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+    }
+
+    .vr-catalog-grid {
+      padding: 12px 14px;
+      overflow-y: auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(136px, 1fr));
+      gap: 10px;
+    }
+
+    .vr-card {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 0;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      background: #14141b;
+      overflow: hidden;
+      cursor: pointer;
+      text-align: left;
+      color: #fff;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .vr-card:hover {
+      border-color: rgba(255, 255, 255, 0.35);
+      transform: translateY(-2px);
+    }
+
+    .vr-card.selected {
+      border-color: var(--vr-accent);
+    }
+
+    .vr-card-img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      display: block;
+      background: linear-gradient(135deg, #1d1a26, #0f1016);
+    }
+
+    .vr-card-body {
+      padding: 0 8px 8px;
+    }
+
+    .vr-card-title {
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .vr-card-meta {
+      font-size: 10px;
+      color: var(--vr-muted);
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Fullscreen Zoomed Trailer / Cinema Frame Overlay */
+    #vr-screen-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: rgba(3, 3, 6, 0.94);
+      padding: 20px;
+    }
+
+    #vr-screen-overlay.open {
+      display: flex;
+    }
+
+    .vr-screen-frame {
+      position: relative;
+      width: min(1280px, 96vw);
+      aspect-ratio: 16 / 9;
+      max-height: 82vh;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #000;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .vr-screen-frame iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    .vr-screen-bar {
+      width: min(1280px, 96vw);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .vr-screen-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Mobile joystick (touch devices only when standing) */
+    #vr-touch-move {
+      position: fixed;
+      left: 20px;
+      bottom: 84px;
+      z-index: 25;
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background: rgba(14, 14, 20, 0.62);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      touch-action: none;
+    }
+
+    #vr-touch-knob {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.85);
+      pointer-events: none;
+      transform: translate(0, 0);
+    }
+
+    @media (hover: none) and (pointer: coarse) {
+      #vr-touch-move.visible {
+        display: flex;
+      }
+      #vr-hint {
+        display: none;
+      }
+    }
+
+    /* WebGL Fallback */
+    #vr-fallback {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 24px;
+      text-align: center;
+      background: #08080c;
+    }
+
+    #vr-fallback.open {
+      display: flex;
+    }
+
+    /* Reticle dot for pointer-free visual aim hint when walking */
+    #vr-reticle {
+      position: fixed;
+      left: 50%;
+      top: 50%;
+      width: 6px;
+      height: 6px;
+      margin-left: -3px;
+      margin-top: -3px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.42);
+      border: 1px solid rgba(0, 0, 0, 0.5);
+      pointer-events: none;
+      z-index: 15;
+      opacity: 0;
+      transition: opacity 0.2s ease, transform 0.15s ease;
+    }
+
+    #vr-reticle.visible {
+      opacity: 1;
+    }
+
+    /* Live Larp Anime Website mounted onto the 3D Seat Controller */
+    #vr-controller-web-wrap {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 960px;
+      height: 600px;
+      transform-origin: 0 0;
+      z-index: 12;
+      display: flex;
+      flex-direction: column;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #09090d;
+      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.14);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    #vr-controller-web-wrap.visible {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    #vr-controller-web-wrap.interactive {
+      pointer-events: auto;
+    }
+
+    #vr-controller-web-wrap.zoomed {
+      left: 50% !important;
+      top: 50% !important;
+      width: min(1160px, 92vw) !important;
+      height: min(740px, 78vh) !important;
+      transform: translate(-50%, -50%) !important;
+      transform-origin: center center !important;
+      z-index: 46;
+      border-radius: 16px;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.78), 0 0 0 1.5px var(--vr-accent);
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    #vr-controller-web-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      height: 44px;
+      padding: 0 12px 0 16px;
+      background: #0f0f15;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      flex-shrink: 0;
+    }
+
+    #vr-controller-web-wrap.zoomed #vr-controller-web-bar {
+      display: flex;
+    }
+
+    .vr-ctrl-bar-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      color: #f4f4f6;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .vr-ctrl-bar-sub {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--vr-muted);
+      margin-left: 8px;
+    }
+
+    #vr-controller-web {
+      width: 100%;
+      flex: 1;
+      border: 0;
+      display: block;
+      background: #07070b;
+    }
+
+    #vr-controller-zoom-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 44;
+      background: rgba(4, 4, 8, 0.78);
+      display: none;
+      cursor: pointer;
+    }
+
+    #vr-controller-zoom-backdrop.open {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <div id="vr-stage" aria-label="Larp Anime 3D VR Cinema Viewport"></div>
+  <div id="vr-controller-zoom-backdrop" aria-hidden="true"></div>
+  <div id="vr-controller-web-wrap" aria-label="Seat Controller — Larp Anime Website">
+    <div id="vr-controller-web-bar">
+      <div style="display:flex;align-items:center;min-width:0;">
+        <span class="vr-ctrl-bar-title">Larp Anime</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+        <button id="btn-ctrl-reload" class="vr-btn" type="button" style="height:28px;padding:0 10px;font-size:11px;">Reload</button>
+        <button id="btn-ctrl-exit-zoom" class="vr-btn primary" type="button" style="height:28px;padding:0 12px;font-size:11px;">Back to Seat</button>
+      </div>
+    </div>
+    <iframe id="vr-controller-web" data-src="/?vr_controller=1" title="Larp Anime Website on Seat Controller" allow="autoplay; encrypted-media; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+  </div>
+  <div id="vr-reticle" aria-hidden="true"></div>
+
+  <div id="vr-loading">
+    <div class="vr-loader-ring"></div>
+    <div class="vr-loading-title">Preparing VR Cinema</div>
+    <div class="vr-loading-sub">Initializing Meta Immersive Web SDK theater room</div>
+  </div>
+
+  <header id="vr-topbar">
+    <div class="vr-brand-chip">
+      <span>Larp Anime Cinema</span>
+      <span class="vr-brand-sep" aria-hidden="true">·</span>
+      <span id="vr-status-label" class="vr-brand-meta">Walking</span>
+    </div>
+    <div class="vr-top-actions">
+      <button id="btn-exit-cinema" class="vr-btn" type="button" title="Return to Larp Anime">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        <span>Exit</span>
+      </button>
+    </div>
+  </header>
+
+  <div id="vr-toast" role="status" aria-live="polite"></div>
+  <div id="vr-hint">WASD move · Drag to look · Click a seat to sit · Click the seat controller to pick an anime</div>
+
+  <div id="vr-touch-move" aria-label="Walk pad">
+    <div id="vr-touch-knob"></div>
+  </div>
+
+  <aside id="vr-catalog-drawer" aria-label="Browse anime catalog">
+    <div class="vr-drawer-head">
+      <input id="vr-search-input" class="vr-search-input" type="search" placeholder="Search anime for the cinema screen..." autocomplete="off" />
+      <button id="btn-close-catalog" class="vr-btn" type="button">Close</button>
+    </div>
+    <div class="vr-tabs" id="vr-catalog-tabs">
+      <button type="button" class="vr-tab active" data-cat="featured">Featured</button>
+      <button type="button" class="vr-tab" data-cat="trending">Trending</button>
+      <button type="button" class="vr-tab" data-cat="movies">Movies</button>
+      <button type="button" class="vr-tab" data-cat="continue">Continue</button>
+    </div>
+    <div class="vr-catalog-grid" id="vr-catalog-grid"></div>
+  </aside>
+
+  <div id="vr-screen-overlay" role="dialog" aria-modal="true" aria-label="Fullscreen cinema screen">
+    <div class="vr-screen-frame">
+      <iframe id="vr-screen-iframe" title="Anime Trailer" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    </div>
+    <div class="vr-screen-bar">
+      <div id="vr-screen-title" class="vr-screen-title">Now Playing</div>
+      <div style="display:flex;gap:8px;flex-shrink:0;">
+        <button id="btn-screen-open-player" class="vr-btn primary" type="button">Open in Player</button>
+        <button id="btn-close-screen-overlay" class="vr-btn" type="button">Back to Seat</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="vr-dock-wrap">
+    <button id="vr-dock-toggle" type="button" aria-expanded="true">
+      <span id="vr-dock-toggle-label">▾ Hide Controls</span>
+    </button>
+    <div id="vr-dock" role="toolbar" aria-label="Cinema controls">
+      <button id="btn-enter-xr" class="vr-btn primary" type="button">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-4.5a1.5 1.5 0 0 1-1.2-.6l-1.5-2a1 1 0 0 0-1.6 0l-1.5 2a1.5 1.5 0 0 1-1.2.6H4a2 2 0 0 1-2-2Z"/><circle cx="7.5" cy="12.5" r="1.5"/><circle cx="16.5" cy="12.5" r="1.5"/></svg>
+        <span id="btn-enter-xr-label">Enter VR</span>
+      </button>
+      <div class="vr-dock-divider"></div>
+      <button id="btn-seat-toggle" class="vr-btn" type="button">Take Seat</button>
+      <button id="btn-catalog-toggle" class="vr-btn" type="button">Browse Shows</button>
+      <button id="btn-zoom-toggle" class="vr-btn" type="button" title="Zoom into cinema screen (F)">Zoom Screen</button>
+      <button id="btn-trailer" class="vr-btn" type="button" disabled>Play Trailer</button>
+      <button id="btn-open-player" class="vr-btn" type="button" disabled>Open Player</button>
+      <div class="vr-dock-divider"></div>
+      <button id="btn-lights" class="vr-btn" type="button">Lights: Cinema</button>
+    </div>
+  </div>
+
+  <div id="vr-fallback" role="alert">
+    <h2 style="font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:700;">WebGL Unavailable</h2>
+    <p id="vr-fallback-msg" style="font-size:13px;color:#9ca3af;max-width:420px;line-height:1.5;">
+      Your browser could not initialize a 3D WebGL context for the VR cinema. Enable hardware acceleration or try a WebXR-compatible browser such as Meta Quest Browser or Chrome.
+    </p>
+    <button id="btn-fallback-exit" class="vr-btn primary" type="button">Return to Larp Anime</button>
+  </div>
+
+  <script type="module" src="/src/vr/main.ts"></script>
+</body>
+</html>

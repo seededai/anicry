@@ -1,0 +1,1266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AniWare</title>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #050505;
+      --glass-bg: rgba(15, 15, 20, 0.5);
+      --glass-border: rgba(255, 255, 255, 0.08);
+      --glass-glow: 0 0 30px rgba(99, 102, 241, 0.1);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #6366f1;
+      --accent-hover: #4f46e5;
+      --accent-deep: #3730a3;
+      --accent-cyan: #06b6d4;
+      --accent-green: #10b981;
+      --accent-rose: #f43f5e;
+      --accent-amber: #f59e0b;
+      --font-sans: 'Inter', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-font-smoothing: antialiased; }
+    
+    body {
+      background-color: var(--bg);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      min-height: 100vh;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Ambient Glow Background */
+    .ambient-glow {
+      position: fixed; top: -20%; left: -10%; width: 50vw; height: 50vw;
+      background: radial-gradient(circle, rgba(99,102,241,0.12) 0%, rgba(0,0,0,0) 70%);
+      border-radius: 50%; pointer-events: none; z-index: 0; filter: blur(60px);
+    }
+    .ambient-glow-2 {
+      position: fixed; bottom: -20%; right: -10%; width: 40vw; height: 40vw;
+      background: radial-gradient(circle, rgba(6,182,212,0.08) 0%, rgba(0,0,0,0) 70%);
+      border-radius: 50%; pointer-events: none; z-index: 0; filter: blur(60px);
+    }
+
+    .wrapper {
+      position: relative; z-index: 1; max-width: 1000px; margin: 0 auto;
+      padding: 2rem 1.5rem 4rem; width: 100%; flex: 1; display: flex; flex-direction: column;
+    }
+
+    /* Top Navigation */
+    .top-nav {
+      display: flex; justify-content: flex-end; align-items: center; margin-bottom: 2rem; width: 100%;
+    }
+
+    .glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      box-shadow: var(--glass-glow);
+    }
+
+    /* Modern Thicker Buttons */
+    .glass-btn {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--glass-border);
+      color: var(--text-main);
+      padding: 0.85rem 1.5rem;
+      border-radius: 14px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      backdrop-filter: blur(10px);
+    }
+    .glass-btn:not(:disabled):hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+    .glass-btn:disabled { cursor: not-allowed; opacity: 0.5; }
+    
+    /* Primary Gradient Button - Darker Blue Hover */
+    .glass-btn.primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-hover));
+      border: none;
+      color: #fff;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      box-shadow: 0 4px 15px rgba(99, 102, 241, 0.25), inset 0 1px 1px rgba(255,255,255,0.15);
+    }
+    .glass-btn.primary:not(:disabled):hover {
+      transform: translateY(-2px);
+      background: linear-gradient(135deg, var(--accent-hover), var(--accent-deep));
+      box-shadow: 0 8px 25px rgba(99, 102, 241, 0.4), inset 0 1px 1px rgba(255,255,255,0.15);
+    }
+    
+    .glass-btn.transparent {
+      background: transparent; border: none; box-shadow: none; color: var(--text-muted); padding: 0.6rem 1rem;
+    }
+    .glass-btn.transparent:not(:disabled):hover {
+      color: #fff; background: rgba(255,255,255,0.05);
+    }
+
+    /* Views */
+    .view { display: none; animation: fadeIn 0.4s ease forwards; }
+    .view.active { display: flex; flex-direction: column; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Home View */
+    .brand-title {
+      font-size: 4.5rem; font-weight: 800; letter-spacing: -0.05em;
+      background: linear-gradient(135deg, #fff, #94a3b8);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      margin-bottom: 1.5rem; text-align: center;
+    }
+    .hero-desc {
+      text-align: center; color: var(--text-muted); font-size: 1.15rem;
+      max-width: 650px; margin: 0 auto 3rem; line-height: 1.6;
+    }
+    
+    .feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; margin-bottom: 3rem; }
+    .feature-card { padding: 1.5rem; border-radius: 16px; }
+    .feature-card h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.5rem; color: #fff; }
+    .feature-card p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.6; }
+
+    .json-preview {
+      background: rgba(0, 0, 0, 0.4); border: 1px solid var(--glass-border); border-radius: 14px;
+      padding: 1.5rem; font-family: var(--font-mono); font-size: 0.8rem; color: #cbd5e1; overflow-x: auto; margin-bottom: 3rem;
+    }
+
+    .bottom-actions { display: flex; justify-content: center; gap: 1rem; margin-bottom: 4rem; }
+
+    /* Live Footer Status Bars */
+    .status-footer { display: flex; justify-content: center; gap: 2.5rem; padding-top: 2rem; border-top: 1px solid var(--glass-border); margin-top: auto; flex-wrap: wrap; }
+    .status-item { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; }
+    .status-label { font-size: 0.75rem; color: var(--text-muted); font-weight: 500; }
+    .status-bars { display: flex; gap: 2px; height: 24px; align-items: flex-end; }
+    .status-bar { width: 4px; background: var(--accent-green); border-radius: 2px; transition: height 0.3s; }
+    .status-bar.down { background: var(--accent-rose); height: 100% !important; }
+
+    /* Window Context */
+    body.is-window { padding: 0; align-items: center; justify-content: center; }
+    .window-card {
+      width: 100%; max-width: 440px; min-height: 600px;
+      padding: 3rem 2.5rem; display: flex; flex-direction: column; position: relative; margin: auto;
+    }
+    .window-header { text-align: center; font-size: 1.75rem; font-weight: 800; margin-bottom: 2rem; color: #fff; letter-spacing: -0.03em; }
+    
+    .active-account-display { display: flex; flex-direction: column; align-items: center; margin-bottom: 2rem; text-align: center; }
+    .active-avatar-ring {
+      padding: 4px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent-cyan));
+      margin-bottom: 1.25rem; box-shadow: 0 10px 25px rgba(99, 102, 241, 0.3);
+    }
+    .active-avatar { width: 88px; height: 88px; border-radius: 50%; object-fit: cover; border: 4px solid var(--bg); display: block; background-color: var(--glass-bg); }
+    .active-title { font-size: 1.25rem; color: var(--text-muted); font-weight: 500; margin-bottom: 0.25rem; }
+    .active-username { font-weight: 800; color: #fff; font-size: 1.5rem; letter-spacing: -0.02em; }
+    .active-provider { font-size: 0.75rem; color: var(--accent); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700; margin-top: 0.25rem; }
+
+    .account-picker { display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1.5rem; }
+    .account-card {
+      display: flex; align-items: center; gap: 1rem; padding: 0.75rem 1rem;
+      border-radius: 12px; border: 1px solid var(--glass-border);
+      background: rgba(255, 255, 255, 0.02); cursor: pointer; transition: all 0.2s;
+    }
+    .account-card:hover { background: rgba(255, 255, 255, 0.06); }
+    .account-card-avatar { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; background-color: var(--glass-bg); }
+    .account-card-name { font-weight: 600; font-size: 0.9rem; color: #fff; }
+    .account-card-prov { font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; }
+
+    .input-group { margin-bottom: 1.5rem; }
+    .glass-input {
+      width: 100%; background: rgba(0, 0, 0, 0.3); border: 1px solid var(--glass-border);
+      padding: 1.1rem 1.25rem; border-radius: 14px; color: #fff; font-family: var(--font-sans);
+      font-size: 1rem; outline: none; transition: all 0.3s;
+    }
+    .glass-input:focus { border-color: var(--accent); box-shadow: 0 0 15px rgba(99, 102, 241, 0.2); }
+
+    .progress-bar-container { background: rgba(0,0,0,0.3); border-radius: 8px; height: 6px; width: 100%; overflow: hidden; margin-top: 1rem; display: none; }
+    .progress-bar-fill { height: 100%; width: 0%; background: var(--accent); transition: width 0.3s ease; }
+    .progress-text { font-size: 0.75rem; color: var(--text-muted); margin-top: 0.5rem; text-align: center; display: none; font-family: var(--font-mono); }
+
+    .custom-checkbox-wrapper { display: flex; align-items: flex-start; gap: 0.85rem; margin-bottom: 1rem; cursor: pointer; }
+    .custom-checkbox {
+      appearance: none; width: 20px; height: 20px; border: 1px solid var(--glass-border);
+      border-radius: 6px; background: rgba(0,0,0,0.2); outline: none; cursor: pointer;
+      position: relative; transition: all 0.2s; flex-shrink: 0; margin-top: 1px;
+    }
+    .custom-checkbox:checked { background: var(--accent); border-color: var(--accent); }
+    .custom-checkbox:checked::after {
+      content: ''; position: absolute; left: 6px; top: 3px; width: 5px; height: 10px;
+      border: solid white; border-width: 0 2px 2px 0; transform: rotate(45deg);
+    }
+    .checkbox-label { font-size: 0.85rem; color: var(--text-muted); line-height: 1.5; }
+    
+    .app-meta-card { display: flex; align-items: center; gap: 1rem; padding: 1.25rem; background: rgba(0,0,0,0.2); border-radius: 14px; border: 1px solid var(--glass-border); margin-bottom: 2rem; }
+    .app-logo { width: 56px; height: 56px; border-radius: 14px; object-fit: cover; border: 1px solid var(--glass-border); }
+    .app-details h4 { color: #fff; font-size: 1.1rem; font-weight: 700; margin-bottom: 0.25rem; }
+    .app-details p { color: var(--text-muted); font-size: 0.8rem; line-height: 1.4; }
+
+    /* Improved Switch Provider Link */
+    .provider-toggle-link {
+      background: transparent; border: none; color: var(--text-muted);
+      font-family: var(--font-sans); font-size: 0.85rem; font-weight: 600; 
+      cursor: pointer; padding: 0.5rem; transition: color 0.2s; 
+      margin-top: 1rem; align-self: center; display: flex; align-items: center; gap: 0.4rem;
+    }
+    .provider-toggle-link:hover { color: #fff; }
+    .provider-toggle-link svg { width: 14px; height: 14px; }
+
+    #contextMenu {
+      position: fixed; background: rgba(15,15,20,0.9); backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border); border-radius: 12px; padding: 0.5rem;
+      display: none; z-index: 1000; box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+    }
+    .ctx-item { padding: 0.6rem 1rem; font-size: 0.85rem; font-weight: 500; color: var(--accent-rose); cursor: pointer; border-radius: 8px; transition: background 0.2s; display: flex; align-items: center; gap: 0.5rem; }
+    .ctx-item:hover { background: rgba(244, 63, 94, 0.1); }
+
+    .toast-container { position: fixed; top: 1.5rem; right: 1.5rem; z-index: 9999; display: flex; flex-direction: column; gap: 0.5rem; pointer-events: none; }
+    .toast { background: rgba(10, 10, 15, 0.9); backdrop-filter: blur(10px); border: 1px solid var(--glass-border); border-radius: 12px; padding: 1rem 1.25rem; color: #fff; font-size: 0.85rem; font-weight: 500; display: flex; align-items: center; gap: 0.75rem; animation: slideIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards; max-width: 350px; pointer-events: auto; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+    @keyframes slideIn { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+
+    /* Dynamic Brilliance & Ban Overlays */
+    .overlay-fullscreen {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.75); backdrop-filter: blur(12px);
+      z-index: 9999; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      transition: opacity 0.4s ease;
+    }
+    .brilliance-card {
+      background: rgba(20,20,25,0.8); border: 1px solid var(--glass-border); border-radius: 20px;
+      padding: 2.5rem 3rem; display: flex; flex-direction: column; align-items: center; text-align: center;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+    }
+    .brilliance-spinner { width: 44px; height: 44px; border: 3px solid rgba(255,255,255,0.05); border-top-color: var(--accent); border-radius: 50%; animation: spin 0.8s cubic-bezier(0.4, 0, 0.2, 1) infinite; margin-bottom: 1.5rem; }
+    .brilliance-title { font-size: 1.1rem; font-weight: 700; color: #fff; margin-bottom: 0.5rem; }
+    .brilliance-text { color: var(--text-muted); font-size: 0.85rem; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+  <div class="ambient-glow"></div>
+  <div class="ambient-glow-2"></div>
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Brilliance Overlays -->
+  <div id="brillianceOverlay" class="overlay-fullscreen" style="display:none; opacity:0;">
+    <div class="brilliance-card">
+      <div class="brilliance-spinner"></div>
+      <div class="brilliance-title">Brilliance Security</div>
+      <div class="brilliance-text" id="brillianceStatus">Verifying secure connection...</div>
+    </div>
+  </div>
+
+  <div id="bannedOverlay" class="overlay-fullscreen" style="display:none;">
+    <div class="brilliance-card" style="border-color: rgba(244,63,94,0.4);">
+      <i data-lucide="shield-alert" style="width:48px; height:48px; color:var(--accent-rose); margin-bottom:1.5rem;"></i>
+      <div class="brilliance-title" style="color:var(--accent-rose);">Access Denied</div>
+      <div class="brilliance-text">Your Brilliance Score has reached 0. Automated bot activity and token spamming is not permitted.</div>
+    </div>
+  </div>
+
+  <div class="wrapper">
+    <!-- View: API Homepage -->
+    <div id="view-home" class="view">
+      <header class="top-nav">
+        <button class="glass-btn transparent" onclick="window.location.hash='#manage'">
+          <i data-lucide="settings"></i> Manage Apps
+        </button>
+      </header>
+
+      <h1 class="brand-title">アニワレ</h1>
+      <p class="hero-desc">Fetch rich user JSON to make your application have a true account system without multiple APIs, messy account management and missing data.</p>
+      
+      <div class="feature-grid">
+        <div class="glass-card feature-card">
+          <h3><i data-lucide="shield-check"></i> Brilliance Checks</h3>
+          <p>We pick up on the less articulated bots and spam, completely blocking DDoS attacks. We score each request out of 10 based on multiple variables, more secure than our previous system. We force a JS test. No captchas, no blacklist, just smart tracking.</p>
+        </div>
+        <div class="glass-card feature-card">
+          <h3><i data-lucide="zap"></i> LazyActions</h3>
+          <p>Every fetch is intelligently cached. If a Brilliance Check scores low or detects spam, LazyActions slides over the cached JSON instantly. Active for a 10-second rolling window to obliterate spam.</p>
+        </div>
+        <div class="glass-card feature-card">
+          <h3><i data-lucide="database"></i> Local Host</h3>
+          <p>Feed specific custom data (like "Favourite Show") to AniWare. We save it in persistent browser storage/cache, embedding it directly into the GraphQL-style payload whenever requested.</p>
+        </div>
+      </div>
+
+      <div class="json-preview">
+// Example GraphQL-styled Response Structure
+{
+  "data": {
+    "aniware": {
+      "user": {
+        "username": "therealii",
+        "createdAt": "2025-10-09",
+        "lastOnline": "2026-10-04T12:00:00Z",
+        "gender": "Hidden",
+        "avatarUrl": "https://..."
+      },
+      "lists": { "anime": [...], "manga": [...] },
+      "social": { "friends": [...] },
+      "localHost": {
+        "favorite_show": "Steins;Gate"
+      }
+    }
+  }
+}
+      </div>
+
+      <div class="bottom-actions">
+        <button class="glass-btn primary" onclick="testOAuthFlow()">
+          <i data-lucide="play"></i> Test OAuth Flow
+        </button>
+        <button class="glass-btn" onclick="copyLLMPrompt()">
+          <i data-lucide="bot"></i> Copy Prompt for LLMs
+        </button>
+      </div>
+
+      <!-- Live 24-Hour Graph Footer -->
+      <div class="status-footer" id="statusFooter"></div>
+    </div>
+
+    <!-- View: Login Flow -->
+    <div id="view-login" class="view glass-card window-card">
+      <div class="window-header">AniWare</div>
+      <div id="authInlineError" style="display:none; color:var(--accent-rose); background:rgba(244,63,94,0.1); border:1px solid rgba(244,63,94,0.3); padding:0.75rem; border-radius:10px; font-size:0.8rem; margin-bottom:1.5rem; text-align:center;"></div>
+      
+      <!-- Step 1: Account Picker or Username Input -->
+      <div id="loginStep1" style="display:flex; flex-direction:column; flex:1;">
+        
+        <!-- Active Saved Account Screen -->
+        <div id="savedAccountsContainer" style="display:none; flex-direction:column; flex:1;">
+          <div class="active-account-display">
+            <div class="active-avatar-ring">
+              <img id="activeSavedAvatar" src="" class="active-avatar">
+            </div>
+            <div class="active-title">Continue as</div>
+            <div class="active-username" id="activeSavedUsername">User</div>
+            <div class="active-provider" id="activeSavedProvider">Provider</div>
+          </div>
+
+          <!-- Other Accounts (If > 1) -->
+          <div class="account-picker" id="otherAccountsList" style="display:none;"></div>
+
+          <div style="margin-top:auto; display:flex; flex-direction:column; gap:0.75rem;">
+            <button class="glass-btn primary" id="btnContinueSaved" style="width:100%;" onclick="proceedWithSaved()">Continue</button>
+            <button class="glass-btn transparent" style="width:100%;" onclick="showNewAccountInput()">Not me</button>
+          </div>
+        </div>
+
+        <!-- New Account Input Screen -->
+        <div id="newAccountContainer" style="display:none; flex-direction:column; flex:1;">
+          <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:1.5rem; text-align:center;">Connect a new account</p>
+          <div class="input-group">
+            <input type="text" id="authUsername" class="glass-input" placeholder="Enter username" autocomplete="off" spellcheck="false">
+          </div>
+
+          <div style="margin-top:auto; display:flex; flex-direction:column;">
+            <div style="display:flex; gap:0.75rem; margin-bottom: 0.5rem;">
+              <button class="glass-btn transparent" id="btnCancelNew" style="display:none; flex:1;" onclick="showSavedAccounts()">Back</button>
+              <button class="glass-btn primary" id="btnConnectNew" onclick="fetchAndProceedToConsent()" style="flex:2;">Connect</button>
+            </div>
+            <button class="provider-toggle-link" id="btnProvToggleText" onclick="toggleTextProvider()">
+              <i data-lucide="refresh-cw"></i> <span>Switch to AniList</span>
+            </button>
+          </div>
+        </div>
+        
+        <!-- Progress Bar -->
+        <div class="progress-bar-container" id="loginProgressBar"><div class="progress-bar-fill" id="loginProgressFill"></div></div>
+        <div class="progress-text" id="loginProgressText">0%</div>
+      </div>
+
+      <!-- Step 2: Consent Gate -->
+      <div id="loginStep2" style="display:none; flex-direction:column; flex:1;">
+        <div class="app-meta-card">
+          <img id="consentAppLogo" src="" class="app-logo" style="display:none;">
+          <div class="app-details">
+            <h4 id="consentAppName">Application</h4>
+            <p id="consentAppDesc">Wants to access your profile data.</p>
+          </div>
+        </div>
+
+        <div style="font-size:0.8rem; margin-bottom:1.5rem; display:flex; gap:1rem;">
+          <a href="#" id="consentTos" target="_blank" style="color:var(--accent-cyan); display:none;">Terms</a>
+          <a href="#" id="consentPp" target="_blank" style="color:var(--accent-cyan); display:none;">Privacy</a>
+        </div>
+
+        <!-- Dynamic Permissions Checklist -->
+        <div id="permissionsContainer" style="display:flex; flex-direction:column; gap:0.5rem; margin-bottom:1.5rem;"></div>
+
+        <div id="nsfwGate" style="display:none; padding:1rem; border:1px solid rgba(244,63,94,0.3); border-radius:14px; background:rgba(244,63,94,0.05); margin-bottom: 1rem;">
+          <p style="font-size:0.8rem; color:#fda4af; margin-bottom:0.75rem;">This application is marked NSFW. AniWare is not responsible for external content.</p>
+          <label class="custom-checkbox-wrapper" style="margin-bottom:0;">
+            <input type="checkbox" id="chkNsfw" class="custom-checkbox perm-checkbox nsfw-checkbox" onchange="evalConsentButton()">
+            <span class="checkbox-label" style="color:#fff; font-weight:600;">I confirm I am 18+</span>
+          </label>
+        </div>
+
+        <div style="margin-top:auto; padding-top:1rem; display:flex; gap:0.75rem;">
+          <button class="glass-btn transparent" onclick="cancelConsent()" style="flex:1;">Cancel</button>
+          <button class="glass-btn primary" id="btnAuthAction" onclick="handleAuthAction()" style="flex:2;">Authorize All</button>
+        </div>
+      </div>
+
+      <!-- Step 3: Success -->
+      <div id="loginStep3" style="display:none; flex-direction:column; flex:1; align-items:center; justify-content:center; text-align:center;">
+        <i data-lucide="check-circle" style="width:56px; height:56px; color:var(--accent-green); margin-bottom:1.5rem;"></i>
+        <h3 style="font-size:1.5rem; font-weight:800; margin-bottom:0.5rem; color:#fff;">Authorized!</h3>
+        <p style="font-size:0.95rem; color:var(--text-muted); margin-bottom:1rem; line-height:1.5;">You've added <span id="successAppName" style="color:#fff; font-weight:700;">this app</span> to your account.</p>
+        <p style="font-size:0.85rem; color:var(--accent-cyan); font-weight:600; margin-bottom: 2.5rem;">You can close this page now.</p>
+        <button class="glass-btn" onclick="window.location.hash='#manage'">Manage your account</button>
+      </div>
+    </div>
+
+    <!-- View: Manage -->
+    <div id="view-manage" class="view glass-card" style="padding: 3rem 2.5rem; max-width: 600px; margin: 0 auto; width: 100%;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 2rem;">
+        <h2 style="font-size:1.75rem; font-weight:800; color:#fff; letter-spacing:-0.03em;">Manage Apps</h2>
+        <button class="glass-btn transparent" onclick="window.location.hash=''"><i data-lucide="home" style="width:18px;"></i> Home</button>
+      </div>
+      <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:2.5rem; line-height:1.6;">Review applications connected to your AniWare accounts. If access is revoked, an app cannot request your data unless you re-authenticate and generate a new token.</p>
+      <div id="connectedAppsList" style="display:flex; flex-direction:column; gap:1rem;"></div>
+    </div>
+  </div>
+
+  <!-- Right Click Context Menu -->
+  <div id="contextMenu">
+    <div class="ctx-item" id="ctxSignOut"><i data-lucide="log-out" style="width:16px;"></i> Sign Out</div>
+  </div>
+
+  <script>
+    const CORS_PROXY = "https://corsproxy-8uo5.onrender.com/?url=";
+    const JIKAN_EDGE = "https://jikan.lucashdo.com/v1";
+    const ANILIST_GQL = "https://graphql.anilist.co";
+    const MAL_DEFAULT_AVATAR = "https://cdn.myanimelist.net/images/qm_50.gif";
+    
+    // --- State & Token Simulator ---
+    let lazyCache = null;
+    let lazyCacheTimestamp = 0;
+    let activeLoginProvider = 'mal';
+    let authConfig = {};
+    let pendingUserData = null;
+    let selectedAccountId = null;
+    let authCountdownTimer = null;
+    let currentAuthCountdown = 0;
+
+    // --- Brilliance Persistence Engine ---
+    let brillianceFailedTokens = 0;
+    
+    function getBrilliance() { return parseFloat(localStorage.getItem('aniware_brilliance') || '10'); }
+    function setBrilliance(val) {
+      let b = Math.max(0, Math.min(10, val));
+      localStorage.setItem('aniware_brilliance', b);
+      if(b <= 0) document.getElementById('bannedOverlay').style.display = 'flex';
+    }
+    function updateBrilliance(delta) { setBrilliance(getBrilliance() + delta); }
+
+    // Mock Developer API Object to demonstrate token verification & punishment
+    window.AniWareAPI = {
+      validateToken: function(token) {
+        const apps = JSON.parse(localStorage.getItem('aniware_apps') || '[]');
+        const isValid = apps.some(a => a.token === token);
+        if (!isValid) {
+          brillianceFailedTokens++;
+          if (brillianceFailedTokens >= 3) {
+            updateBrilliance(-1.5);
+            brillianceFailedTokens = 0;
+            console.warn("AniWare: Token spam detected. Brilliance Score heavily reduced.");
+          }
+          return false;
+        }
+        return true;
+      }
+    };
+
+    // --- Live Graph Rendering (24-hour Client History) ---
+    async function updateApiStatuses() {
+      const history = JSON.parse(localStorage.getItem('aniware_status_history') || '{"mal":[], "anilist":[], "aniware":[]}');
+      
+      // Ping Jikan Edge
+      let malUp = false;
+      try { const r = await fetch(JIKAN_EDGE+'/random/anime', { method: 'HEAD', cache: 'no-store' }); malUp = r.ok || r.status === 405 || r.status === 404; } catch(e){}
+      history.mal.push({ up: malUp });
+
+      // Ping AniList
+      let aniUp = false;
+      try { const r = await fetch(ANILIST_GQL, { method: 'POST', body: JSON.stringify({query:"{SiteStatistics{users{count}}}"}), headers:{'Content-Type':'application/json'}}); aniUp = r.ok; } catch(e){}
+      history.anilist.push({ up: aniUp });
+
+      // Self (AniWare)
+      history.aniware.push({ up: true });
+
+      // Cap at 24 bars
+      for(let k in history) { if(history[k].length > 24) history[k] = history[k].slice(-24); }
+      localStorage.setItem('aniware_status_history', JSON.stringify(history));
+      
+      renderStatusGraph(history);
+    }
+
+    function renderStatusGraph(history) {
+      const footer = document.getElementById('statusFooter');
+      if(!footer) return;
+      footer.innerHTML = '';
+      
+      const services = [
+        { name: "AniWare", key: "aniware" },
+        { name: "MyAnimeList", key: "mal" },
+        { name: "AniList", key: "anilist" }
+      ];
+      
+      services.forEach(svc => {
+        const item = document.createElement('div');
+        item.className = 'status-item';
+        const barsDiv = document.createElement('div');
+        barsDiv.className = 'status-bars';
+        
+        const data = history[svc.key] || [];
+        // Pad to 24 if fresh
+        const paddedData = Array(24 - data.length).fill({up: true}).concat(data);
+
+        paddedData.forEach((d, i) => {
+          const bar = document.createElement('div');
+          bar.className = `status-bar ${!d.up ? 'down' : ''}`;
+          // Add random jitter to green bars for realistic traffic visualization
+          if (d.up) bar.style.height = `${Math.floor(Math.random()*40)+60}%`;
+          barsDiv.appendChild(bar);
+        });
+        
+        item.innerHTML = `<span class="status-label">${svc.name}</span>`;
+        item.prepend(barsDiv);
+        footer.appendChild(item);
+      });
+    }
+
+    // --- Local Host Storage ---
+    function getLocalHostData() {
+      try { return JSON.parse(localStorage.getItem('aniware_localhost') || '{}'); } 
+      catch(e){ return {}; }
+    }
+
+    // --- Saved Accounts Management ---
+    function getSavedAccounts() {
+      try { return JSON.parse(localStorage.getItem('aniware_accounts') || '[]'); } 
+      catch(e){ return []; }
+    }
+    function saveAccount(userData) {
+      let accounts = getSavedAccounts();
+      const id = `${userData.provider}_${userData.username}`;
+      accounts = accounts.filter(a => a.id !== id);
+      accounts.unshift({
+        id, provider: userData.provider, username: userData.username, avatarUrl: userData.avatarUrl
+      });
+      if(accounts.length > 5) accounts.pop();
+      localStorage.setItem('aniware_accounts', JSON.stringify(accounts));
+    }
+    function removeAccount(id) {
+      let accounts = getSavedAccounts();
+      accounts = accounts.filter(a => a.id !== id);
+      localStorage.setItem('aniware_accounts', JSON.stringify(accounts));
+      if (window.location.hash.startsWith('#login')) {
+         renderAccountPicker();
+      }
+    }
+
+    // --- Connected Apps Management ---
+    function addConnectedApp(appObj) {
+      try {
+        let apps = JSON.parse(localStorage.getItem('aniware_apps') || '[]');
+        apps = apps.filter(a => a.name !== appObj.name);
+        apps.push(appObj);
+        localStorage.setItem('aniware_apps', JSON.stringify(apps));
+      } catch(e){}
+    }
+    function revokeApp(appName) {
+      let apps = JSON.parse(localStorage.getItem('aniware_apps') || '[]');
+      apps = apps.filter(a => a.name !== appName);
+      localStorage.setItem('aniware_apps', JSON.stringify(apps));
+      renderManageApps();
+      showToast(`${appName} token revoked. Relogin required to restore.`, "warn");
+    }
+
+    function showToast(msg, type='info') {
+      const container = document.getElementById("toastContainer");
+      const el = document.createElement("div");
+      el.className = `toast`;
+      const icon = type === 'error' ? 'alert-circle' : type === 'success' ? 'check-circle' : 'info';
+      let color = type === 'error' ? 'var(--accent-rose)' : type === 'success' ? 'var(--accent-green)' : 'var(--accent-cyan)';
+      el.innerHTML = `<i data-lucide="${icon}" style="width:18px; color:${color};"></i> <span>${msg}</span>`;
+      container.appendChild(el);
+      lucide.createIcons();
+      setTimeout(() => { el.style.opacity=0; setTimeout(()=>el.remove(),300); }, 3000);
+    }
+
+    // --- Brilliance Evaluation ---
+    async function runBrillianceCheck() {
+      if(getBrilliance() <= 0) return; // Banned
+
+      const overlay = document.getElementById('brillianceOverlay');
+      const status = document.getElementById('brillianceStatus');
+      if(!overlay || !status) return;
+
+      overlay.style.display = 'flex';
+      void overlay.offsetWidth; 
+      overlay.style.opacity = '1';
+      
+      let delta = 0;
+      if (navigator.webdriver) delta -= 2;
+      else delta += 0.2; // Slowly repair trust over time if clean
+
+      if (window.outerWidth === 0 && window.outerHeight === 0) delta -= 1;
+      
+      status.innerText = "Analyzing environment signatures...";
+      await new Promise(r => setTimeout(r, 400));
+      
+      status.innerText = "Computing security pre-image...";
+      const seed = Math.random().toString(36).substring(2);
+      const enc = new TextEncoder();
+      for(let i=0; i<1500; i++) { await crypto.subtle.digest("SHA-256", enc.encode(seed+i)); }
+      
+      updateBrilliance(delta);
+      const currentScore = getBrilliance().toFixed(1);
+      status.innerText = `Cleared with Brilliance Score: ${currentScore}/10.`;
+      
+      await new Promise(r => setTimeout(r, 300));
+      overlay.style.opacity = '0';
+      setTimeout(() => overlay.style.display = 'none', 400);
+    }
+
+    // --- Fetch Logic & Schema Enforcement ---
+    async function directOrProxyFetch(url, options = {}) {
+      try {
+        const res = await fetch(url, options);
+        if (res.ok) return res;
+        if (res.status === 502 || res.status === 403) throw new Error("CORS or 502 Block");
+        return res; 
+      } catch(e) {
+        return await fetch(CORS_PROXY + encodeURIComponent(url), options);
+      }
+    }
+
+    async function fetchAllMalEntries(type, username) {
+      let offset = 0;
+      let allEntries = [];
+      while (true) {
+        const url = `https://myanimelist.net/${type}list/${username}/load.json?status=7&offset=${offset}`;
+        try {
+          const res = await directOrProxyFetch(url);
+          const data = await res.json();
+          if (!Array.isArray(data) || data.length === 0) break;
+          allEntries = allEntries.concat(data);
+          if (data.length < 300) break;
+          offset += 300;
+        } catch (e) {
+          break;
+        }
+      }
+      return allEntries;
+    }
+
+    async function executeFetch(provider, username, typeFilter, forceFresh) {
+      const now = Date.now();
+      const currentBrilliance = getBrilliance();
+      
+      if (currentBrilliance <= 0) throw new Error("Brilliance Depleted. Access Denied.");
+
+      // Brilliance limits API rate. Low score triples cooldown requirements.
+      const rateLimit = currentBrilliance < 3 ? 10000 : 3000; 
+
+      if (!forceFresh && currentBrilliance < 8 && lazyCache && (now - lazyCacheTimestamp < 10000)) {
+        showToast("LazyActions active: Serving cached payload.", "warn");
+        return lazyCache;
+      }
+
+      const resObj = {
+        data: {
+          aniware: {
+            user: { provider: provider, username: username },
+            lists: {}, social: {},
+            localHost: getLocalHostData()
+          }
+        }
+      };
+
+      const setProgress = (pct) => {
+        document.getElementById('loginProgressBar').style.display = 'block';
+        document.getElementById('loginProgressText').style.display = 'block';
+        document.getElementById('loginProgressFill').style.width = `${pct}%`;
+        document.getElementById('loginProgressText').innerText = `${pct}%`;
+      };
+
+      let typeStr = (typeFilter || '').toLowerCase();
+      const needsAnime = typeStr.includes('anime') || !typeFilter;
+      const needsManga = typeStr.includes('manga') || !typeFilter;
+      const needsSocial = typeStr.includes('social') || !typeFilter;
+
+      try {
+        setProgress(25);
+        if (provider === 'mal') {
+          const fullUrl = `${JIKAN_EDGE}/users/${username}/full`;
+          const [fullRes, profileHtmlRes] = await Promise.allSettled([
+            directOrProxyFetch(fullUrl).then(r => { if(!r.ok) throw new Error(); return r.json(); }),
+            directOrProxyFetch(`https://myanimelist.net/profile/${username}`).then(r => r.text())
+          ]);
+
+          if (fullRes.status === 'rejected') throw new Error(`User not found or API error`);
+
+          const { data } = fullRes.value;
+          resObj.data.aniware.user.createdAt = data.joined ? new Date(data.joined).toISOString().split('T')[0] : null;
+          resObj.data.aniware.user.lastOnline = data.lastOnline || null;
+          resObj.data.aniware.user.gender = data.gender || "Hidden";
+          
+          let safeAvatar = data.imageUrl || (data.images && data.images.medium);
+          if (!safeAvatar || safeAvatar.includes('qm_50')) safeAvatar = null;
+
+          const profileHtml = profileHtmlRes.status === 'fulfilled' ? profileHtmlRes.value : "";
+          if (!safeAvatar && profileHtml) {
+            const doc = new DOMParser().parseFromString(profileHtml, "text/html");
+            const imgEl = doc.querySelector('.user-image img') || doc.querySelector('.user-profile img');
+            if (imgEl) {
+              const scrapedImg = imgEl.getAttribute('data-src') || imgEl.getAttribute('src');
+              if (scrapedImg && !scrapedImg.includes('qm_50')) safeAvatar = scrapedImg;
+            }
+          }
+          resObj.data.aniware.user.avatarUrl = safeAvatar || MAL_DEFAULT_AVATAR;
+
+          setProgress(50);
+
+          if (needsAnime) {
+             const animeEntries = await fetchAllMalEntries('anime', username);
+             resObj.data.aniware.lists.anime = animeEntries.map(e => ({ id: e.anime_id, title: e.anime_title }));
+          }
+          if (needsManga) {
+             const mangaEntries = await fetchAllMalEntries('manga', username);
+             resObj.data.aniware.lists.manga = mangaEntries.map(e => ({ id: e.manga_id, title: e.manga_title }));
+          }
+          
+          setProgress(75);
+
+          if (needsSocial) {
+             try {
+                const friendsRes = await directOrProxyFetch(`${JIKAN_EDGE}/users/${username}/friends`);
+                const friendsJson = await friendsRes.json();
+                resObj.data.aniware.social.friends = (friendsJson.data || []).map(f => ({
+                  username: f.user.username,
+                  avatarUrl: f.user.imageUrl || (f.user.images && f.user.images.medium) || MAL_DEFAULT_AVATAR,
+                  lastOnline: f.lastOnline || f.user.lastOnline
+                }));
+             } catch(e) {
+                resObj.data.aniware.social.friends = [];
+             }
+          }
+        } else {
+          // AniList
+          const query = `query($name:String){ User(name:$name){ id name createdAt avatar{large} siteUrl } }`;
+          const res = await directOrProxyFetch(ANILIST_GQL, {
+            method: 'POST', headers: {'Content-Type':'application/json'},
+            body: JSON.stringify({query, variables:{name:username}})
+          });
+          const { data } = await res.json();
+          if(!data || !data.User) throw new Error("AniList user not found");
+          const u = data.User;
+
+          resObj.data.aniware.user.username = u.name; 
+          resObj.data.aniware.user.createdAt = u.createdAt ? new Date(u.createdAt*1000).toISOString().split('T')[0] : null;
+          resObj.data.aniware.user.lastOnline = null; 
+          resObj.data.aniware.user.gender = "Hidden";
+          resObj.data.aniware.user.avatarUrl = u.avatar?.large || MAL_DEFAULT_AVATAR;
+
+          setProgress(75);
+          
+          if (needsAnime || needsManga) {
+            const listQuery = `query($name:String){
+              ${needsAnime ? `animeList: MediaListCollection(userName: $name, type: ANIME) { lists { entries { mediaId media { title { romaji } } } } }` : ''}
+              ${needsManga ? `mangaList: MediaListCollection(userName: $name, type: MANGA) { lists { entries { mediaId media { title { romaji } } } } }` : ''}
+            }`;
+            try {
+              const listRes = await directOrProxyFetch(ANILIST_GQL, {
+                method: 'POST', headers: {'Content-Type':'application/json'},
+                body: JSON.stringify({query: listQuery, variables:{name:username}})
+              });
+              const listJson = await listRes.json();
+              if (listJson.data) {
+                if (listJson.data.animeList) {
+                   resObj.data.aniware.lists.anime = [];
+                   listJson.data.animeList.lists.forEach(l => l.entries.forEach(e => resObj.data.aniware.lists.anime.push({id: e.mediaId, title: e.media.title.romaji})));
+                }
+                if (listJson.data.mangaList) {
+                   resObj.data.aniware.lists.manga = [];
+                   listJson.data.mangaList.lists.forEach(l => l.entries.forEach(e => resObj.data.aniware.lists.manga.push({id: e.mediaId, title: e.media.title.romaji})));
+                }
+              }
+            } catch(e) {}
+          }
+        }
+
+        setProgress(100);
+        lazyCache = resObj;
+        lazyCacheTimestamp = Date.now();
+        return resObj;
+      } catch(e) {
+        document.getElementById('loginProgressBar').style.display = 'none';
+        document.getElementById('loginProgressText').style.display = 'none';
+        throw e;
+      }
+    }
+
+    // --- Routing & Views ---
+    function switchView(viewId) {
+      document.querySelectorAll('.view').forEach(v => {
+        v.classList.remove('active');
+        v.style.display = 'none'; 
+      });
+      const target = document.getElementById(viewId);
+      target.classList.add('active');
+      target.style.display = 'flex'; 
+      
+      if (viewId === 'view-login') document.body.classList.add('is-window');
+      else document.body.classList.remove('is-window');
+      lucide.createIcons();
+    }
+
+    // --- Login Flow Logic ---
+    function toggleTextProvider() {
+      const btn = document.getElementById('btnProvToggleText');
+      if (activeLoginProvider === 'mal') {
+        activeLoginProvider = 'anilist';
+        btn.innerHTML = `<i data-lucide="refresh-cw" style="width:14px; margin-right:4px;"></i> <span>Switch to MyAnimeList</span>`;
+      } else {
+        activeLoginProvider = 'mal';
+        btn.innerHTML = `<i data-lucide="refresh-cw" style="width:14px; margin-right:4px;"></i> <span>Switch to AniList</span>`;
+      }
+      lucide.createIcons();
+    }
+
+    function initLoginFlow(base64Str) {
+      document.getElementById('loginStep1').style.display = 'flex';
+      document.getElementById('loginStep2').style.display = 'none';
+      document.getElementById('loginStep3').style.display = 'none';
+      document.getElementById('authInlineError').style.display = 'none';
+      document.getElementById('loginProgressBar').style.display = 'none';
+      document.getElementById('loginProgressText').style.display = 'none';
+      document.getElementById('authUsername').value = '';
+      
+      activeLoginProvider = 'mal';
+      document.getElementById('btnProvToggleText').innerHTML = `<i data-lucide="refresh-cw" style="width:14px; margin-right:4px;"></i> <span>Switch to AniList</span>`;
+      
+      if(authCountdownTimer) clearInterval(authCountdownTimer);
+
+      try {
+        const jsonStr = atob(base64Str);
+        authConfig = JSON.parse(jsonStr);
+      } catch(e) {
+        document.getElementById('authInlineError').innerText = "Invalid configuration encoding.";
+        document.getElementById('authInlineError').style.display = 'block';
+        return;
+      }
+
+      if (authConfig.APP_NAME) document.getElementById('consentAppName').innerText = authConfig.APP_NAME;
+      if (authConfig.APP_DESC) document.getElementById('consentAppDesc').innerText = authConfig.APP_DESC;
+      if (authConfig.APP_LOGO) {
+        const img = document.getElementById('consentAppLogo');
+        img.src = authConfig.APP_LOGO;
+        img.style.display = 'block';
+      }
+      if (authConfig.APP_TOS) { document.getElementById('consentTos').href = authConfig.APP_TOS; document.getElementById('consentTos').style.display = 'inline'; }
+      if (authConfig.APP_PP) { document.getElementById('consentPp').href = authConfig.APP_PP; document.getElementById('consentPp').style.display = 'inline'; }
+
+      if (authConfig.SERVICE) {
+        activeLoginProvider = authConfig.SERVICE.toLowerCase();
+        document.getElementById('btnProvToggleText').style.display = 'none';
+      } else {
+        document.getElementById('btnProvToggleText').style.display = 'flex';
+      }
+
+      buildPermissionsUI();
+      renderAccountPicker();
+    }
+
+    function buildPermissionsUI() {
+      const container = document.getElementById('permissionsContainer');
+      container.innerHTML = '';
+      
+      let types = (authConfig.TYPE || 'Profile, Anime, Manga').split(',').map(s=>s.trim().toLowerCase());
+      
+      const addPerm = (id, label) => {
+        container.innerHTML += `
+          <label class="custom-checkbox-wrapper">
+            <input type="checkbox" id="${id}" class="custom-checkbox perm-checkbox" onchange="evalConsentButton()">
+            <div class="checkbox-label">${label}</div>
+          </label>
+        `;
+      };
+      
+      addPerm('chkProfile', 'Read basic profile info (Join date, online status, gender)');
+      if(types.includes('anime')) addPerm('chkAnime', 'Read anime collection and watch status');
+      if(types.includes('manga')) addPerm('chkManga', 'Read manga collection and chapter progress');
+      if(types.includes('social')) addPerm('chkSocial', 'Read friends list and social graph');
+      
+      const nsfwGate = document.getElementById('nsfwGate');
+      if(authConfig.NSFW) {
+        nsfwGate.style.display = 'block';
+        document.getElementById('chkNsfw').checked = false; 
+      } else {
+        nsfwGate.style.display = 'none';
+      }
+    }
+
+    function renderAccountPicker() {
+      const accounts = getSavedAccounts();
+      const cont = document.getElementById('savedAccountsContainer');
+      const newCont = document.getElementById('newAccountContainer');
+      const otherList = document.getElementById('otherAccountsList');
+      const btnBack = document.getElementById('btnCancelNew');
+
+      if (accounts.length > 0) {
+        cont.style.display = 'flex';
+        newCont.style.display = 'none';
+        btnBack.style.display = 'block';
+        
+        const activeAcc = accounts[0];
+        selectedAccountId = activeAcc.id;
+        document.getElementById('activeSavedAvatar').src = activeAcc.avatarUrl || MAL_DEFAULT_AVATAR;
+        document.getElementById('activeSavedUsername').innerText = activeAcc.username;
+        document.getElementById('activeSavedProvider').innerText = activeAcc.provider;
+        
+        document.getElementById('activeSavedAvatar').oncontextmenu = (e) => { e.preventDefault(); showContextMenu(e.pageX, e.pageY, activeAcc.id); };
+
+        otherList.innerHTML = '';
+        if(accounts.length > 1) {
+          otherList.style.display = 'flex';
+          for(let i=1; i<accounts.length; i++) {
+            const acc = accounts[i];
+            const div = document.createElement('div');
+            div.className = 'account-card';
+            div.innerHTML = `<img src="${acc.avatarUrl || MAL_DEFAULT_AVATAR}" class="account-card-avatar"><div style="display:flex;flex-direction:column;"><span class="account-card-name">${acc.username}</span><span class="account-card-prov">${acc.provider}</span></div>`;
+            div.onclick = () => promoteAccount(acc.id);
+            div.oncontextmenu = (e) => { e.preventDefault(); showContextMenu(e.pageX, e.pageY, acc.id); };
+            otherList.appendChild(div);
+          }
+        } else {
+          otherList.style.display = 'none';
+        }
+      } else {
+        cont.style.display = 'none';
+        newCont.style.display = 'flex';
+        btnBack.style.display = 'none';
+      }
+    }
+
+    function promoteAccount(id) {
+      let accounts = getSavedAccounts();
+      const idx = accounts.findIndex(a => a.id === id);
+      if(idx > 0) {
+        const item = accounts.splice(idx, 1)[0];
+        accounts.unshift(item);
+        localStorage.setItem('aniware_accounts', JSON.stringify(accounts));
+        renderAccountPicker();
+      }
+    }
+
+    function showNewAccountInput() {
+      document.getElementById('savedAccountsContainer').style.display = 'none';
+      document.getElementById('newAccountContainer').style.display = 'flex';
+    }
+    function showSavedAccounts() {
+      document.getElementById('savedAccountsContainer').style.display = 'flex';
+      document.getElementById('newAccountContainer').style.display = 'none';
+    }
+
+    async function proceedWithSaved() {
+      const acc = getSavedAccounts().find(a => a.id === selectedAccountId);
+      if(!acc) return;
+      const btn = document.getElementById('btnContinueSaved');
+      btn.disabled = true;
+      try {
+        pendingUserData = await executeFetch(acc.provider, acc.username, authConfig.TYPE, authConfig.FRESH);
+        transitionToConsent();
+      } catch(e) {
+        document.getElementById('authInlineError').innerText = e.message;
+        document.getElementById('authInlineError').style.display = 'block';
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function fetchAndProceedToConsent() {
+      const username = document.getElementById('authUsername').value.trim();
+      if(!username) { showToast("Enter a username.", "error"); return; }
+      
+      const errBox = document.getElementById('authInlineError');
+      errBox.style.display = 'none';
+      const btn = document.getElementById('btnConnectNew');
+      btn.disabled = true;
+
+      try {
+        pendingUserData = await executeFetch(activeLoginProvider, username, authConfig.TYPE, authConfig.FRESH);
+        transitionToConsent();
+      } catch(e) {
+        errBox.innerText = e.message;
+        errBox.style.display = 'block';
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function transitionToConsent() {
+      document.getElementById('loginStep1').style.display = 'none';
+      document.getElementById('loginStep2').style.display = 'flex';
+      startAuthCountdown();
+    }
+
+    function startAuthCountdown() {
+      currentAuthCountdown = 3;
+      const btn = document.getElementById('btnAuthAction');
+      
+      // Uncheck all perms fresh on load
+      document.querySelectorAll('.perm-checkbox').forEach(chk => chk.checked = false);
+      
+      btn.disabled = true;
+      btn.style.opacity = '0.5';
+      btn.innerText = `Authorize All (${currentAuthCountdown}s)`;
+      
+      if(authCountdownTimer) clearInterval(authCountdownTimer);
+      
+      authCountdownTimer = setInterval(() => {
+        currentAuthCountdown--;
+        if(currentAuthCountdown > 0) {
+          btn.innerText = `Authorize All (${currentAuthCountdown}s)`;
+        } else {
+          clearInterval(authCountdownTimer);
+          btn.disabled = false;
+          btn.style.opacity = '1';
+          evalConsentButton();
+        }
+      }, 1000);
+    }
+
+    function evalConsentButton() {
+      if(currentAuthCountdown > 0) return; 
+      
+      const allCheckboxes = Array.from(document.querySelectorAll('.perm-checkbox'));
+      const isAllChecked = allCheckboxes.every(chk => chk.checked);
+      const btn = document.getElementById('btnAuthAction');
+
+      if (isAllChecked) btn.innerText = "Authorize";
+      else btn.innerText = "Authorize All";
+    }
+
+    function handleAuthAction() {
+      const allCheckboxes = Array.from(document.querySelectorAll('.perm-checkbox'));
+      const isAllChecked = allCheckboxes.every(chk => chk.checked);
+
+      if (!isAllChecked) {
+        allCheckboxes.forEach(chk => chk.checked = true);
+        evalConsentButton();
+      } else {
+        finalizeAuth();
+      }
+    }
+
+    function cancelConsent() {
+      if(authCountdownTimer) clearInterval(authCountdownTimer);
+      document.getElementById('loginStep2').style.display = 'none';
+      document.getElementById('loginStep1').style.display = 'flex';
+      document.getElementById('loginProgressBar').style.display = 'none';
+      document.getElementById('loginProgressText').style.display = 'none';
+    }
+
+    function finalizeAuth() {
+      if (pendingUserData && pendingUserData.data && pendingUserData.data.aniware) {
+        const u = pendingUserData.data.aniware.user;
+        if (u.provider && u.username) {
+           saveAccount({ provider: u.provider, username: u.username, avatarUrl: u.avatarUrl });
+        }
+        
+        // Generate Token & Save App Meta
+        addConnectedApp({
+           name: authConfig.APP_NAME || "Unknown App",
+           desc: authConfig.APP_DESC || "",
+           logo: authConfig.APP_LOGO || "",
+           tos: authConfig.APP_TOS || "",
+           pp: authConfig.APP_PP || "",
+           token: crypto.randomUUID()
+        });
+      }
+
+      document.getElementById('loginStep2').style.display = 'none';
+      document.getElementById('loginStep3').style.display = 'flex';
+      document.getElementById('successAppName').innerText = authConfig.APP_NAME || "the application";
+
+      // 1. Prepare the JSON Auth Package
+      const apps = JSON.parse(localStorage.getItem('aniware_apps') || '[]');
+      const generatedToken = apps.length > 0 ? apps[apps.length - 1].token : null;
+      const authPackage = { ...pendingUserData, __aniwareToken: generatedToken };
+
+      // 2. LOG IT TO DEVTOOLS
+      console.log("%c[AniWare] JSON Payload Generated:", "color: #10b981; font-weight: bold; font-size: 14px;");
+      console.dir(authPackage); 
+
+      // 3. SEND IT SAFELY ACROSS DOMAINS
+      const targetWindow = window.opener || window.parent;
+      
+      if (targetWindow && targetWindow !== window) {
+        console.log("[AniWare] Dispatching postMessage to parent app...", targetWindow);
+        
+        targetWindow.postMessage({ 
+            type: "ANIWARE_AUTH_SUCCESS", 
+            payload: authPackage 
+        }, "*");
+        
+        try {
+          const bc = new BroadcastChannel("aniware_oauth_channel");
+          bc.postMessage({ type: "ANIWARE_AUTH_SUCCESS", payload: authPackage });
+          bc.close();
+        } catch(e) {}
+        
+      } else {
+        console.warn("[AniWare] No parent window found to send the payload to.");
+      }
+    }
+
+    // --- Manage Screen ---
+    function renderManageApps() {
+      const list = document.getElementById('connectedAppsList');
+      const apps = JSON.parse(localStorage.getItem('aniware_apps') || '[]');
+      list.innerHTML = '';
+      if(apps.length === 0) {
+        list.innerHTML = `<p style="font-size:0.9rem; color:var(--text-muted);">No applications connected.</p>`;
+        return;
+      }
+      apps.forEach(app => {
+        const div = document.createElement('div');
+        div.className = 'glass-card';
+        div.style.padding = '1.25rem'; div.style.display = 'flex'; div.style.justifyContent = 'space-between'; div.style.alignItems = 'center';
+        div.innerHTML = `
+          <div style="display:flex; align-items:center; gap:1rem; flex:1;">
+             ${app.logo ? `<img src="${app.logo}" style="width:48px; height:48px; border-radius:12px; object-fit:cover; border:1px solid var(--glass-border);">` : `<div style="width:48px; height:48px; border-radius:12px; background:var(--glass-bg); border:1px solid var(--glass-border); display:flex; align-items:center; justify-content:center;"><i data-lucide="box" style="color:var(--text-muted)"></i></div>`}
+             <div style="display:flex; flex-direction:column; max-width:280px;">
+                <span style="font-weight:700; color:#fff; font-size:1.05rem;">${app.name}</span>
+                <span style="font-size:0.75rem; color:var(--text-muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${app.desc || 'No description provided.'}</span>
+                <div style="display:flex; gap:0.75rem; margin-top:0.35rem; font-size:0.7rem; font-weight:600;">
+                  ${app.tos ? `<a href="${app.tos}" target="_blank" style="color:var(--accent-cyan); text-decoration:none;">Terms</a>` : ''}
+                  ${app.pp ? `<a href="${app.pp}" target="_blank" style="color:var(--accent-cyan); text-decoration:none;">Privacy</a>` : ''}
+                </div>
+             </div>
+          </div>
+          <button class="glass-btn transparent" style="color:var(--accent-rose);" onclick="revokeApp('${app.name}')">Revoke</button>
+        `;
+        list.appendChild(div);
+      });
+      lucide.createIcons();
+    }
+
+    // --- Context Menu ---
+    const ctxMenu = document.getElementById('contextMenu');
+    let ctxTargetId = null;
+    function showContextMenu(x, y, id) {
+      ctxTargetId = id;
+      ctxMenu.style.left = `${x}px`;
+      ctxMenu.style.top = `${y}px`;
+      ctxMenu.style.display = 'block';
+    }
+    document.addEventListener('click', (e) => {
+      if(!ctxMenu.contains(e.target)) ctxMenu.style.display = 'none';
+    });
+    document.getElementById('ctxSignOut').addEventListener('click', () => {
+      if(ctxTargetId) removeAccount(ctxTargetId);
+      ctxMenu.style.display = 'none';
+    });
+
+    // --- Utilities ---
+    function copyLLMPrompt() {
+      const prompt = `Act as an expert developer. Migrate the current application's anime/manga user fetching logic to the new アニワレ (AniWare) API.
+AniWare uses a unified GraphQL-like JSON structure and an OAuth-style popup token flow.
+
+**1. Authentication & URL Setup**
+Redirect users to: \`https://aniware.internal/#login?b64=[Base64_Config]\`
+Config object properties: \`APP_NAME\`, \`APP_DESC\`, \`APP_LOGO\`, \`APP_TOS\`, \`APP_PP\`, \`TYPE\` (e.g. "Profile,Anime"), \`NSFW\` (boolean).
+Upon success, listen for \`window.addEventListener("message")\` matching type \`ANIWARE_AUTH_SUCCESS\` which contains the user payload and an access \`__aniwareToken\`.
+
+**2. Token System & Rate Limits**
+Store the \`__aniwareToken\`. All future fetch requests to AniWare must validate locally. If a token is revoked or incorrect, re-prompt the user to login to generate a new token. Spamming invalid tokens heavily degrades your app's Brilliance Score.
+Base Rate Limit: 1 req / 3s. If Brilliance drops below 3, limits heavily ramp up. If it reaches 0, you are banned.
+
+**3. Expected JSON Structure (\`data.aniware\`)**
+\`\`\`json
+{
+  "data": {
+    "aniware": {
+      "user": { "username": "...", "createdAt": "...", "lastOnline": "...", "gender": "...", "avatarUrl": "..." },
+      "lists": { "anime": [...], "manga": [...] },
+      "social": { "friends": [...] },
+      "localHost": { /* Dev stored persistent key/values */ }
+    }
+  }
+}
+\`\`\`
+Adjust all local models to parse this normalized AniWare payload.`;
+      
+      navigator.clipboard.writeText(prompt);
+      showToast("LLM Prompt Copied!", "success");
+    }
+
+    function testOAuthFlow() {
+      const demoObj = btoa(JSON.stringify({
+        APP_NAME: "AnimeVerse", 
+        APP_DESC: "Testing the flow", 
+        APP_LOGO: "https://placehold.co/64x64/6366f1/ffffff?text=AV",
+        TYPE: "Profile, Anime, Manga, Social",
+        NSFW: true
+      }));
+      window.location.hash = `#login?b64=${demoObj}`;
+    }
+
+    // --- Initialization & Router ---
+    async function initRouter() {
+      const hash = window.location.hash;
+      
+      if (hash.startsWith('#login')) {
+        await runBrillianceCheck();
+        if (getBrilliance() <= 0) return; // Prevent render if banned
+        
+        const urlParams = new URLSearchParams(hash.substring(hash.indexOf('?')));
+        const b64 = urlParams.get('b64');
+        if (b64) initLoginFlow(b64);
+        else {
+          const demoObj = btoa(JSON.stringify({APP_NAME: "Demo App", NSFW: false}));
+          initLoginFlow(demoObj);
+        }
+        switchView('view-login');
+      } else if (hash === '#manage') {
+        renderManageApps();
+        switchView('view-manage');
+      } else {
+        updateApiStatuses();
+        switchView('view-home');
+      }
+    }
+
+    window.addEventListener('hashchange', initRouter);
+    window.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+      initRouter();
+    });
+  </script>
+</body>
+</html>

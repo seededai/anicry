@@ -1,0 +1,8 @@
+{
+  "name": "Remix Remix Remix Remix Remix EverToons",
+  "description": "Next-gen anime and cartoon streaming platform with synchronized tracking, AniWare integration, and personalized discovery.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

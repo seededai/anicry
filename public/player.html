@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AniCry Player</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      background-color: #0a0a0c;
+      color: #e4e4e7;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      text-align: center;
+    }
+    .container {
+      max-width: 680px;
+      width: 100%;
+      background: rgba(18, 18, 22, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      padding: 2.5rem 2rem;
+      box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(16px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.5rem;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.375rem 0.875rem;
+      border-radius: 9999px;
+      background: rgba(239, 68, 68, 0.12);
+      border: 1px solid rgba(239, 68, 68, 0.25);
+      color: #f87171;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: rgba(239, 68, 68, 0.1);
+      border: 1px solid rgba(239, 68, 68, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #f87171;
+    }
+    .icon svg {
+      width: 24px;
+      height: 24px;
+    }
+    .notice-text {
+      color: #f4f4f5;
+      font-size: 1.05rem;
+      line-height: 1.7;
+      font-weight: 400;
+    }
+    .btn-return {
+      margin-top: 0.5rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      padding: 0.75rem 1.75rem;
+      border-radius: 12px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.2s;
+      cursor: pointer;
+    }
+    .btn-return:hover {
+      background: rgba(255, 255, 255, 0.18);
+      transform: translateY(-1px);
+    }
+  </style>
+</head>
+<body>
+  <main class="container" id="dmca-notice-view">
+    <div class="icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"></circle>
+        <line x1="12" y1="8" x2="12" y2="12"></line>
+        <line x1="12" y1="16" x2="12.01" y2="16"></line>
+      </svg>
+    </div>
+
+    <div class="badge">No Sources</div>
+
+    <p class="notice-text">
+      No sources found to stream anime. Open Settings &rarr; Connections in AniCry to link a local video folder, custom player, or source flow.
+    </p>
+
+    <a href="/" class="btn-return">
+      Return to AniCry
+    </a>
+  </main>
+
+  <section id="manga-reader-view" style="display:none;width:100%;max-width:1024px;min-height:100vh;flex-direction:column;gap:12px;padding:12px 12px 72px;text-align:left;">
+    <header style="position:sticky;top:10px;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-radius:16px;background:rgba(12,12,18,0.92);border:1px solid rgba(255,255,255,0.14);backdrop-filter:blur(18px);">
+      <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+        <a href="/" id="mr-back-btn" style="display:inline-flex;align-items:center;justify-content:center;height:34px;padding:0 12px;border-radius:10px;background:rgba(255,255,255,0.1);color:#fff;text-decoration:none;font-size:12px;font-weight:700;border:1px solid rgba(255,255,255,0.14);flex-shrink:0;">← Back</a>
+        <div style="min-width:0;">
+          <div id="mr-title" style="font-size:13px;font-weight:800;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">AniCry Manga Reader</div>
+          <div id="mr-subtitle" style="font-size:11px;color:#a1a1aa;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Loading chapter…</div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+        <button id="mr-mode-btn" type="button" style="height:32px;padding:0 10px;border-radius:10px;background:rgba(255,255,255,0.1);color:#fff;border:1px solid rgba(255,255,255,0.16);font-size:11px;font-weight:700;cursor:pointer;">Paged</button>
+        <button id="mr-prev-btn" type="button" style="display:none;height:32px;padding:0 10px;border-radius:10px;background:rgba(255,255,255,0.1);color:#fff;border:1px solid rgba(255,255,255,0.16);font-size:11px;font-weight:700;cursor:pointer;">Prev</button>
+        <button id="mr-next-btn" type="button" style="display:none;height:32px;padding:0 10px;border-radius:10px;background:#fff;color:#000;border:none;font-size:11px;font-weight:800;cursor:pointer;">Next</button>
+      </div>
+    </header>
+    <div id="mr-status" style="text-align:center;color:#a1a1aa;font-size:13px;padding:36px 12px;">Fetching chapter pages…</div>
+    <div id="mr-pages" style="display:flex;flex-direction:column;align-items:center;gap:6px;width:100%;"></div>
+  </section>
+
+  <script>
+    (function() {
+      var params = new URLSearchParams(window.location.search);
+      var type = (params.get("type") || params.get("mode") || "").toLowerCase();
+      if (type !== "manga") return;
+
+      document.body.style.justifyContent = "flex-start";
+      document.body.style.padding = "0";
+      document.body.style.background = "#050508";
+      var dmca = document.getElementById("dmca-notice-view");
+      var reader = document.getElementById("manga-reader-view");
+      if (dmca) dmca.style.display = "none";
+      if (reader) reader.style.display = "flex";
+
+      var chapterId = params.get("chapterId") || params.get("chapter_id") || "";
+      var mangaId = params.get("mangaId") || params.get("manga_id") || "";
+      var title = params.get("title") || "Manga";
+      var chapter = params.get("chapter") || "";
+      var lang = params.get("lang") || "en";
+      var pagesEl = document.getElementById("mr-pages");
+      var statusEl = document.getElementById("mr-status");
+      var titleEl = document.getElementById("mr-title");
+      var subEl = document.getElementById("mr-subtitle");
+      var backBtn = document.getElementById("mr-back-btn");
+      var modeBtn = document.getElementById("mr-mode-btn");
+      var prevBtn = document.getElementById("mr-prev-btn");
+      var nextBtn = document.getElementById("mr-next-btn");
+
+      document.title = title + (chapter ? " — " + chapter : "") + " · AniCry Reader";
+      if (titleEl) titleEl.textContent = title;
+      if (subEl) subEl.textContent = [chapter || "Chapter", lang.toUpperCase()].filter(Boolean).join(" · ");
+      if (backBtn && mangaId) backBtn.href = "/#/manga/" + encodeURIComponent(mangaId);
+
+      if (!chapterId) {
+        if (statusEl) statusEl.textContent = "Missing chapterId parameter. Open a chapter from an AniCry Manga page.";
+        return;
+      }
+
+      var pageUrls = [];
+      var pagedMode = false;
+      var pageIdx = 0;
+
+      function renderPages() {
+        if (!pagesEl) return;
+        pagesEl.innerHTML = "";
+        if (!pageUrls.length) return;
+        if (prevBtn) prevBtn.style.display = pagedMode ? "inline-flex" : "none";
+        if (nextBtn) nextBtn.style.display = pagedMode ? "inline-flex" : "none";
+        if (modeBtn) modeBtn.textContent = pagedMode ? "Vertical" : "Paged";
+        var list = pagedMode ? [pageUrls[pageIdx]] : pageUrls;
+        if (subEl) subEl.textContent = (chapter || "Chapter") + " · " + lang.toUpperCase() + (pagedMode ? (" · Page " + (pageIdx + 1) + "/" + pageUrls.length) : (" · " + pageUrls.length + " pages"));
+        list.forEach(function(src, i) {
+          var img = document.createElement("img");
+          img.src = src;
+          img.alt = "Page " + (pagedMode ? (pageIdx + 1) : (i + 1));
+          img.referrerPolicy = "no-referrer";
+          img.loading = i < 3 ? "eager" : "lazy";
+          img.style.cssText = "max-width:100%;width:100%;height:auto;display:block;background:#0b0b10;border-radius:4px;";
+          if (pagedMode) {
+            img.style.cursor = "pointer";
+            img.onclick = function() {
+              if (pageIdx < pageUrls.length - 1) { pageIdx++; renderPages(); window.scrollTo(0, 0); }
+            };
+          }
+          pagesEl.appendChild(img);
+        });
+      }
+
+      if (modeBtn) modeBtn.onclick = function() { pagedMode = !pagedMode; renderPages(); window.scrollTo(0, 0); };
+      if (prevBtn) prevBtn.onclick = function() { if (pageIdx > 0) { pageIdx--; renderPages(); window.scrollTo(0, 0); } };
+      if (nextBtn) nextBtn.onclick = function() { if (pageIdx < pageUrls.length - 1) { pageIdx++; renderPages(); window.scrollTo(0, 0); } };
+      window.addEventListener("keydown", function(ev) {
+        if (!pagedMode) return;
+        if (ev.key === "ArrowRight" && pageIdx < pageUrls.length - 1) { pageIdx++; renderPages(); window.scrollTo(0, 0); }
+        if (ev.key === "ArrowLeft" && pageIdx > 0) { pageIdx--; renderPages(); window.scrollTo(0, 0); }
+      });
+
+      fetch("https://api.mangadex.org/at-home/server/" + encodeURIComponent(chapterId))
+        .then(function(r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+        .then(function(data) {
+          var base = data && data.baseUrl;
+          var hash = data && data.chapter && data.chapter.hash;
+          var files = (data && data.chapter && (data.chapter.data || data.chapter.dataSaver)) || [];
+          if (!base || !hash || !files.length) throw new Error("No chapter pages returned");
+          var folder = data.chapter.data && data.chapter.data.length ? "data" : "data-saver";
+          pageUrls = files.map(function(fn) { return base + "/" + folder + "/" + hash + "/" + fn; });
+          if (statusEl) statusEl.style.display = "none";
+          renderPages();
+        })
+        .catch(function(err) {
+          if (statusEl) statusEl.textContent = "Could not load chapter pages (" + (err && err.message || "error") + ").";
+        });
+    })();
+  </script>
+</body>
+</html>

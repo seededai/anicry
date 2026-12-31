@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en" class="theme-pitch navbar-pos-top pill-navbar-active custom-cursor-active" style="--accent: #ff69b4; --accent2: #ff82cd; --bg: #000000; --text: #ffffff; --mute: #777777; --s1: #090909; --s2: #121212; --s3: #1a1a1a; --line: #222222;">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>AniCry</title>
+  <meta property="og:title" content="AniCry">
+  <meta property="og:description" content="Next-gen anime and cartoon streaming platform with LiteAnime Login & Account, offline Portable mode, and CryAI discovery.">
+  <meta name="description" content="AniCry is an open-source anime library, tracking and indexing platform.">
+  <meta name="theme-color" content="#000000">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="AniCry">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="icon" id="site-favicon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ff69b4'/%3E%3Cstop offset='100%25' stop-color='%23ff82cd'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%2309090d'/%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='none' stroke='url(%23g)' stroke-width='3' opacity='0.85'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Arial Black,Impact,sans-serif' font-weight='900' font-size='28' letter-spacing='-1' fill='%23ffffff'%3EAC%3C/text%3E%3C/svg%3E">
+  <script src="https://liteanime.pages.dev/verify.js" data-proof="liteanime=7c131763d291a910598e179f520429d85276e0bb4a22b64e"></script>
+  <script src="https://liteanime.pages.dev/verify.js" data-proof="liteanime-dev=39dfea53a1544db6b8b5192c34ac345a291d2daaa31c3e30"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Archivo+Black&amp;family=Bebas+Neue&amp;family=Cinzel:wght@700;900&amp;family=DM+Sans:opsz,wght@9..40,300..800&amp;family=Oswald:wght@600;700&amp;family=Playfair+Display:ital,wght@0,700;1,800&amp;family=Space+Grotesk:wght@400..700&amp;family=Space+Mono:wght@700&amp;family=Syne:wght@700;800&amp;display=swap" rel="stylesheet">
+  <script defer src="https://unpkg.com/html5-qrcode"></script>
+  <link rel="stylesheet" href="styles.css?v=6">
+  <style id="larp-critical-ui-css">
+    #dynamic-alert-capsule{position:relative!important;display:inline-flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;border-radius:9999px!important;flex-shrink:0!important;white-space:nowrap!important;max-width:100%}
+    #dynamic-alert-capsule .dynamic-alert-body,#mob-radial-nav .dynamic-alert-body{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;gap:.45rem;max-width:0;opacity:0;overflow:hidden;margin-left:0;pointer-events:none;white-space:nowrap!important}
+    #dynamic-alert-capsule[data-active="true"] .dynamic-alert-body{max-width:min(370px,44vw)!important;opacity:1!important;margin-left:.5rem!important;pointer-events:auto!important}
+    #mob-radial-nav[data-alert-active="true"] .dynamic-alert-body{max-width:min(295px,calc(100vw - 5.5rem))!important;opacity:1!important;margin-left:.45rem!important;pointer-events:auto!important}
+    .dynamic-alert-icon{width:1.25rem!important;height:1.25rem!important;min-width:1.25rem!important;border-radius:9999px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;flex-shrink:0!important}
+    .dynamic-alert-icon.hidden{display:none!important}
+    .dynamic-alert-text{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;min-width:0}
+    #topnav #dynamic-alert-close,.dynamic-alert-close{width:1.375rem!important;height:1.375rem!important;min-width:1.375rem!important;min-height:1.375rem!important;border-radius:9999px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;flex-shrink:0!important;padding:0!important}
+    .dynamic-alert-floating{position:fixed!important;top:calc(.85rem + var(--banner-offset,0px))!important;left:50%!important;z-index:260!important;display:none;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;gap:.55rem;border-radius:9999px!important;white-space:nowrap!important}
+    #mob-radial-nav{position:fixed!important;top:calc(.7rem + var(--banner-offset,0px))!important;left:50%!important;transform:translateX(-50%)!important;z-index:460!important;display:flex!important;flex-direction:column!important;align-items:center!important;pointer-events:none}
+    @media (min-width:768px){#mob-radial-nav{display:none!important}}
+    @media (max-width:767px){.dynamic-alert-floating{display:none!important}}
+    #mob-radial-backdrop{position:fixed!important;inset:-120vh -120vw!important;opacity:0;pointer-events:none;z-index:0}
+    #mob-radial-nav[data-open="true"] #mob-radial-backdrop{opacity:1!important;pointer-events:auto!important}
+    #mob-radial-capsule{position:relative!important;z-index:4!important;display:inline-flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;border-radius:9999px!important;padding:2px;pointer-events:auto!important;background:rgba(12,12,18,.86);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);max-width:calc(100vw - 1.25rem)}
+    #mob-radial-center{position:relative!important;width:38px!important;height:38px!important;min-width:38px!important;min-height:38px!important;border-radius:9999px!important;padding:0!important;border:none!important;background:transparent!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;flex-shrink:0!important;overflow:visible!important}
+    #mob-radial-nav[data-open="true"] #mob-radial-center{width:52px!important;height:52px!important;min-width:52px!important;min-height:52px!important}
+    .mob-radial-avatar-img{width:100%!important;height:100%!important;border-radius:9999px!important;overflow:hidden!important;display:block!important}
+    .mob-radial-avatar-img img{width:100%!important;height:100%!important;object-fit:cover!important;border-radius:9999px!important;display:block!important}
+    .mob-radial-home-overlay{position:absolute!important;inset:0!important;border-radius:9999px!important;background:rgba(8,8,12,.7);color:#fff;display:flex!important;align-items:center!important;justify-content:center!important;opacity:0;pointer-events:none!important}
+    #mob-radial-nav[data-open="true"] .mob-radial-home-overlay{opacity:1!important}
+    #mob-radial-arc{position:absolute;top:30px;left:50%;width:0;height:0;z-index:3;pointer-events:none}
+    .mob-radial-item{width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;border-radius:9999px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;opacity:0;pointer-events:none;flex-shrink:0!important;background:rgba(16,16,22,.94);border:1px solid rgba(255,255,255,.2);color:#fff}
+    #mob-radial-nav[data-open="true"] .mob-radial-item{opacity:1!important;pointer-events:auto!important}
+    #mob-radial-nav[data-alert-active="false"] #mob-arc-dismiss-alert{display:none!important}
+    #mob-radial-nav[data-alert-active="true"] #mob-radial-arc{position:relative!important;top:auto!important;left:auto!important;width:max-content!important;height:0;overflow:visible;display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:center!important;gap:.65rem}
+    #mob-radial-nav[data-alert-active="true"][data-open="true"] #mob-radial-arc{height:50px;margin-top:.55rem;pointer-events:auto!important}
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between theme-pitch" style="--accent: #ff69b4; --accent2: #ff82cd;">
+  <div id="in-page-channel-node-id" data-channel-name="in_page_channel_5elFwT"></div>
+
+
+<!-- ============== STARTUP BENCHMARK SCREEN ============== -->
+
+
+<!-- ============== TOP NAV / SIDE NAVIGATION - ALWAYS FLOATING PREMIUM ISLAND ============== -->
+<header id="topnav" class="hidden md:block fixed z-40 max-w-[1600px] mx-auto transition-all duration-300 select-none">
+  <div id="topnav-inner" class="glass rounded-full shadow-2xl border border-white/10 bg-black/80 backdrop-blur-md transition-transform duration-300 flex items-center overflow-hidden">
+    <div id="topnav-container" class="px-4 md:px-5 h-16 flex items-center justify-center gap-3">
+      <button id="pill-nav-back-btn" type="button" onclick="event.stopPropagation(); goBackSmart();" class="pill-nav-back-btn hidden" title="Go back" aria-label="Go back">
+        <i class="fa-solid fa-arrow-left text-xs"></i>
+      </button>
+      <div id="pill-nav-header" class="items-center justify-center gap-2 cursor-pointer" onclick="go('home')">
+        <span id="pill-nav-alert-slot" class="items-center gap-1.5 text-[11px] font-semibold text-zinc-200 max-w-[290px] truncate">
+          <span id="pill-nav-alert-icon" class="w-4 h-4 rounded-full bg-white/15 inline-flex items-center justify-center text-[9px] shrink-0"><i class="fa-solid fa-bell"></i></span>
+          <span id="pill-nav-alert-text" class="truncate"></span>
+          <span class="pill-nav-alert-progress" aria-hidden="true"><span id="pill-nav-alert-progress-fill" class="pill-nav-alert-progress-fill"></span></span>
+        </span>
+      </div>
+      <div id="topnav-expandable-row" class="flex items-center gap-5 shrink-0">
+        <div class="flex items-center gap-2.5 overflow-visible">
+          <div id="nav-video-logo" role="button" tabindex="0" aria-label="AniCry Home — click to go home, drag to adjust volume" title="Click to go Home • Drag to adjust volume • Double-click to expand">
+            <div class="nav-video-masked">
+              <canvas id="nav-logo-fallback-canvas" width="220" height="56" aria-hidden="true"></canvas>
+              <video id="nav-logo-video" preload="auto" autoplay loop muted playsinline crossorigin="anonymous" referrerpolicy="no-referrer">
+                <source src="/api/media/logo-video" type="video/mp4">
+              </video>
+              <div class="nav-logo-vol-overlay" id="nav-logo-vol-overlay"></div>
+            </div>
+            <span id="pill-logo-domino" aria-hidden="true"></span>
+            <span class="nav-logo-vol-badge" id="nav-logo-vol-badge">70%</span>
+          </div>
+        </div>
+        
+        <!-- Premium Circular Navigation Dock -->
+        <nav id="navbar-links" class="hidden md:flex items-center gap-2">
+          <a class="navlink flex items-center justify-center px-3 py-1.5 h-10 w-auto rounded-full bg-white/5 border border-white/5 hover:bg-white/10 text-white hover:text-white transition-all [&.active]:bg-white [&.active]:text-black [&.active]:border-transparent gap-2 cursor-pointer active" data-nav="home" onclick="event.preventDefault(); try{const r=this.getBoundingClientRect();window.__lastSpatialOrigin={x:Math.round(r.left+r.width/2),y:Math.round(r.top+r.height/2)};}catch{} go('home');" title="Home">
+            <i class="fa-solid fa-house text-sm"></i>
+            <span class="nav-dock-text text-xs font-semibold">Home</span>
+          </a>
+          <a class="navlink flex items-center justify-center px-3 py-1.5 h-10 w-auto rounded-full bg-white/5 border border-white/5 hover:bg-white/10 text-white hover:text-white transition-all [&.active]:bg-white [&.active]:text-black [&.active]:border-transparent gap-2 cursor-pointer" data-nav="search" onclick="event.preventDefault(); openSpotlightSearch();" title="Search">
+            <i class="fa-solid fa-magnifying-glass text-sm"></i>
+            <span class="nav-dock-text text-xs font-semibold">Search</span>
+          </a>
+          <a class="navlink flex items-center justify-center px-3 py-1.5 h-10 w-auto rounded-full bg-white/5 border border-white/5 hover:bg-white/10 text-white hover:text-white transition-all [&.active]:bg-white [&.active]:text-black [&.active]:border-transparent gap-2 cursor-pointer" data-nav="collections" title="Collections">
+            <i class="fa-solid fa-folder-open text-sm"></i>
+            <span class="nav-dock-text text-xs font-semibold">Collections</span>
+          </a>
+          <button id="topnav-guide-btn" onclick="openGuide()" class="flex items-center justify-center px-3 py-1.5 h-10 w-auto rounded-full bg-white/5 border border-white/5 hover:bg-white/10 text-white hover:text-white transition-all gap-2 cursor-pointer" title="Broadcast Calendar">
+            <i class="fa-solid fa-calendar-days text-sm"></i>
+            <span class="nav-dock-text text-xs font-semibold">Calendar</span>
+          </button>
+        </nav>
+      </div>
+
+      <div id="topnav-actions" class="flex items-center gap-2 shrink-0">
+        <div id="dynamic-alert-capsule" class="dynamic-alert-capsule" data-active="false" data-alert-type="sticky">
+          <button id="open-profiles" type="button" class="hidden md:flex items-center justify-center w-10 h-10 rounded-full bg-white/5 border border-white/10 hover:bg-white/15 text-white transition-all relative overflow-visible cursor-pointer shrink-0" title="Account Menu" aria-haspopup="menu" aria-expanded="false">
+            <span id="profile-avatar" class="w-8 h-8 rounded-full overflow-hidden inline-flex items-center justify-center border border-white/20" style="background: transparent;"><img src="https://cdn.myanimelist.net/s/common/userimages/9e755809-6364-44e9-87b7-68564e642c53_225w?s=a35ae193b76f92c33e878b8bd90d6307" class="w-full h-full object-cover rounded-full" referrerpolicy="no-referrer" alt="Profile"></span>
+            <span class="profile-x-overlay" aria-hidden="true"><i class="fa-solid fa-xmark text-sm"></i></span>
+            <span id="notif-dot" class="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full ring-2 ring-black pointer-events-none" style="background-color: var(--accent); display: none;"></span>
+          </button>
+          <div id="dynamic-alert-body" class="dynamic-alert-body" aria-live="polite" aria-hidden="true">
+            <span id="dynamic-alert-icon" class="dynamic-alert-icon hidden"><i class="fa-solid fa-bell"></i></span>
+            <span id="dynamic-alert-text" class="dynamic-alert-text"></span>
+            <button id="dynamic-alert-close" type="button" class="dynamic-alert-close" title="Dismiss alert" aria-label="Dismiss alert">
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+          </div>
+          <div id="dynamic-alert-progress" class="dynamic-alert-progress" aria-hidden="true">
+            <div id="dynamic-alert-progress-fill" class="dynamic-alert-progress-fill"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Hidden compatibility target for modal/shelf callbacks -->
+  <div id="magic-shelf" class="hidden"><div id="magic-shelf-content"></div></div>
+</header>
+<div id="nav-drag-snap-preview" aria-hidden="true"></div>
+
+<!-- Mobile Top-Center Radial Profile Navbar & Integrated Dynamic Alerts (Mobile Only <768px) -->
+<nav id="mob-radial-nav" class="md:hidden" aria-label="Mobile Navigation" data-open="false" data-alert-active="false">
+  <div id="mob-radial-backdrop" aria-hidden="true"></div>
+
+  <div id="mob-radial-capsule">
+    <!-- Center Profile Orb (Morphs to Home when expanded) -->
+    <button id="mob-radial-center" type="button" aria-label="Navigation menu & Home" aria-expanded="false" title="Profile & Menu (Tap to open, tap again for Home)">
+      <span id="mobnav-profile-avatar" class="mob-radial-avatar-img">
+        <img src="https://cdn.myanimelist.net/s/common/userimages/9e755809-6364-44e9-87b7-68564e642c53_225w?s=a35ae193b76f92c33e878b8bd90d6307" class="w-full h-full object-cover rounded-full block" referrerpolicy="no-referrer" alt="Profile">
+      </span>
+      <span class="mob-radial-home-overlay" aria-hidden="true">
+        <i class="fa-solid fa-house"></i>
+      </span>
+      <span id="mob-notif-dot" class="mob-radial-notif-dot" style="display: none;"></span>
+    </button>
+
+    <!-- Integrated Mobile Dynamic Alert Content (expands cleanly from the profile orb) -->
+    <div id="mob-dynamic-alert-body" class="dynamic-alert-body" aria-live="polite" aria-hidden="true">
+      <span id="mob-dynamic-alert-icon" class="dynamic-alert-icon hidden"><i class="fa-solid fa-bell"></i></span>
+      <span id="mob-dynamic-alert-text" class="dynamic-alert-text"></span>
+    </div>
+    <div id="mob-dynamic-alert-progress" class="dynamic-alert-progress" aria-hidden="true">
+      <div id="mob-dynamic-alert-progress-fill" class="dynamic-alert-progress-fill"></div>
+    </div>
+  </div>
+
+  <!-- 180° Radial / Linear Action Circles (exact desktop icons) -->
+  <div id="mob-radial-arc" role="group" aria-label="Quick Navigation">
+    <button type="button" id="mob-arc-search" class="mob-radial-item" data-nav="search" title="Search" aria-label="Search">
+      <i class="fa-solid fa-magnifying-glass"></i>
+    </button>
+    <button type="button" id="mob-arc-aniscroll" class="mob-radial-item" data-nav="aniscroll" title="CryScroll" aria-label="CryScroll">
+      <i class="fa-solid fa-play"></i>
+    </button>
+    <button type="button" id="mob-arc-library" class="mob-radial-item" data-nav="collections" title="Collections" aria-label="Collections">
+      <i id="mob-arc-library-icon" class="fa-solid fa-folder-open"></i>
+    </button>
+    <button type="button" id="mob-arc-settings" class="mob-radial-item" data-nav="settings" title="Settings" aria-label="Settings">
+      <i class="fa-solid fa-gear"></i>
+      <span id="mob-settings-notif-dot" class="mob-radial-notif-dot mob-settings-notif-dot" style="display: none;"></span>
+    </button>
+    <button type="button" id="mob-arc-dismiss-alert" class="mob-radial-item mob-radial-close-alert" title="Dismiss notification" aria-label="Dismiss notification">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+  </div>
+</nav>
+
+<main class="flex-1 w-full pb-10 md:pb-12 flex flex-col">
+
+
+<!-- ============== HOME PAGE ============== -->
+<section id="page-home" class="page active">
+  <div id="hero" class="relative h-[65vh] md:h-[75vh] overflow-hidden group">
+    <!-- Hero Feed Mode Switcher is now in Settings -->
+    <div id="hero-mode-pill-container" class="hidden"></div>
+
+    <!-- Embedded YouTube Trailer as Hero Background (z-[1]) -->
+    <div id="hero-video-container" class="absolute inset-0 pointer-events-none overflow-hidden z-[1] transition-opacity duration-1000 opacity-100" style="opacity: 1;">
+      <iframe id="hero-yt-player" class="w-[140%] h-[150%] -top-[25%] -left-[20%] absolute object-cover pointer-events-none" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen="" src="about:blank"></iframe>
+    </div>
+    <!-- Hero Image Overlay Background (z-[2]) -->
+    <div id="hero-bg" class="absolute inset-0 bg-cover bg-center transition-all duration-700 filter brightness-[0.75] z-[2]" style="opacity: 1; background-image: url(&quot;https://image.tmdb.org/t/p/w1280/9ONsuIkAZnOmjwq2FHe3EsDJuaB.jpg&quot;);"></div>
+
+    <!-- Swipe left/right on hero to navigate slides -->
+    <!-- Top-layered Content Gradients Stretched Down for Seamless Blending Reaching Bottom of Hero -->
+    <div class="hero-grad-top-layered"></div>
+    <div class="hero-grad-left-layered"></div>
+    <div class="hero-grad-bottom-layered"></div>
+    <div class="relative h-full max-w-[1600px] mx-auto px-4 md:px-8 flex items-end pb-8 md:pb-16 z-10 w-full">
+      <div class="w-full max-w-2xl text-shadow-md flex flex-col items-center text-center md:items-start md:text-left mx-auto md:mx-0">
+        <!-- Anime Logo: Centered and positioned lower on mobile -->
+        <div id="hero-title" class="flex justify-center md:justify-start items-center w-full mb-1 min-h-[75px] md:min-h-[110px] cursor-pointer transition-transform duration-300" title="Click to toggle description" style="opacity: 1;"><img src="https://image.tmdb.org/t/p/w500/dHjNRlSkg9asPHMJdYpKMup7Omj.png" class="max-h-[75px] md:max-h-[120px] object-contain max-w-[260px] md:max-w-[440px] mx-auto md:mx-0 filter drop-shadow-[0_4px_16px_rgba(0,0,0,0.85)] z-10 select-none animate-fadeIn" referrerpolicy="no-referrer" alt="Anime Logo"></div>
+        <p id="hero-overview" class="mt-2 text-zinc-200/90 text-xs md:text-sm line-clamp-2 md:line-clamp-3 hidden text-center md:text-left" style="display: none;">Loading overview from TMDB...</p>
+        <!-- Rating, release year, and format badge -->
+        <div id="hero-meta" class="mt-2.5 flex flex-wrap items-center justify-center md:justify-start gap-3 text-xs select-none w-full"></div>
+        <!-- Buttons: Centered on mobile (shifts smoothly only when audio control is visible) -->
+        <div id="hero-cta-row" class="mt-4 md:mt-5 flex items-center justify-center md:justify-start gap-3 w-full">
+          <!-- Glassy Watch Button with Vertical Slide Ticker Animation -->
+          <button id="hero-play" onclick="const h = window.currentHeroShows?.[window.currentHeroCarouselIndex || 0]; if (typeof window.openPlayer === 'function' && h) { window.openPlayer(h.media_type || (h.first_air_date ? 'tv' : 'movie'), h.tmdb_id || h.id, 1, 1, h); } else if (typeof window.launchBYOPPlayer === 'function' && h) { window.launchBYOPPlayer(h.media_type || (h.first_air_date ? 'tv' : 'movie'), h.tmdb_id || h.id || '', 1, 1, 0); } else { window.location.href='./player.html'; }" class="relative h-12 w-36 overflow-visible rounded-2xl glass bg-white/10 hover:bg-white/20 border border-white/25 text-white font-black text-xs md:text-sm shadow-xl backdrop-blur-xl active:scale-95 transition-all cursor-pointer group/watchbtn select-none">
+            <!-- Clockwise white progress border starting at top-center (exact geometry set in JS) -->
+            <svg id="hero-watch-ring" class="hero-watch-ring-svg pointer-events-none" viewBox="0 0 144 48" preserveAspectRatio="none" fill="none" aria-hidden="true">
+              <path id="hero-watch-ring-path" class="hero-watch-ring-path" d="M 72 1 L 127 1 A 16 16 0 0 1 143 17 L 143 31 A 16 16 0 0 1 127 47 L 17 47 A 16 16 0 0 1 1 31 L 1 17 A 16 16 0 0 1 17 1 Z" fill="none" stroke="rgba(255,255,255,0.96)" stroke-width="2" stroke-linecap="round" pathLength="100" />
+            </svg>
+            <div class="absolute inset-0 overflow-hidden rounded-[inherit] pointer-events-none">
+              <!-- Default State: Perfectly centered "Watch" -->
+              <div class="absolute inset-0 flex items-center justify-center gap-2 transition-all duration-300 ease-out group-hover/watchbtn:-translate-y-10 group-hover/watchbtn:opacity-0">
+                <svg width="14" height="14" class="w-3.5 h-3.5 fill-current text-white shrink-0 watch-play-icon" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                <span>Watch</span>
+              </div>
+              <!-- Hover State: Perfectly centered "Watch Now" sliding up from bottom -->
+              <div class="absolute inset-0 flex items-center justify-center gap-2 transition-all duration-300 ease-out translate-y-10 opacity-0 group-hover/watchbtn:translate-y-0 group-hover/watchbtn:opacity-100">
+                <svg width="14" height="14" class="w-3.5 h-3.5 fill-current text-white shrink-0 watch-play-icon" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                <span>Watch Now</span>
+              </div>
+            </div>
+          </button>
+
+          <!-- Glassy Details Button -->
+          <button id="hero-info" class="w-12 h-12 rounded-2xl glass bg-white/10 hover:bg-white/20 border border-white/25 text-white flex items-center justify-center active:scale-95 transition-all shrink-0 cursor-pointer shadow-xl backdrop-blur-xl" title="Details">
+            <i class="fa-solid fa-circle-info text-xl text-white"></i>
+          </button>
+          <!-- Hero Trailer Mute/Unmute Button (transitions into hero when trailer is active) -->
+          <button id="hero-trailer-mute-btn" onclick="toggleHeroTrailerMute()" class="w-12 h-12 rounded-2xl glass bg-white/10 hover:bg-white/20 border border-white/25 text-white flex items-center justify-center active:scale-95 transition-all shrink-0 cursor-pointer shadow-xl backdrop-blur-xl opacity-0 pointer-events-none duration-300" title="Unmute Trailer">
+            <i class="fa-solid fa-volume-xmark text-lg text-white"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+    <!-- Punpun bird watermark -->
+    <svg class="breathe absolute right-8 top-16 w-16 h-16 opacity-10 cursor-pointer pointer-events-none hidden md:block" viewBox="0 0 64 64" fill="white">
+      <path d="M32 8c10 0 18 8 18 18 0 6-3 11-7 14l4 10-10-4c-1 .3-3 .5-5 .5-10 0-18-8-18-18S22 8 32 8zM26 22a2 2 0 100 4 2 2 0 000-4zm12 0a2 2 0 100 4 2 2 0 000-4z"></path>
+    </svg>
+  </div>
+
+  <div class="max-w-[1600px] mx-auto px-4 md:px-8 mt-2 md:mt-4 pt-1 relative z-10 space-y-6 md:space-y-8">
+    <!-- Tier Ad Banner: Full ads on Community, limited ads on Plus, none on Super -->
+    <div id="ad-banner-home" class="ad-banner-block" style="display: none;"></div>
+
+    <div id="row-continue" class="hidden" style="display: none;"></div>
+    <div id="row-region-lock"></div>
+    <div id="row-airing"></div>
+    <div id="row-newep"></div>
+    <div id="row-trending"></div>
+    <div id="row-season"></div>
+    <div id="row-recom"></div>
+
+    <div id="row-collections"></div>
+    <div id="row-larva-curations"></div>
+    <div id="row-recent"></div>
+    <div id="row-gems"></div>
+    
+    <!-- In-Page Discover More (Endless Stream on desktop and mobile) -->
+    <div id="home-infinite-section" class="pt-4 pb-12">
+      <div class="flex items-center justify-between mb-3 border-t border-white/5 pt-4">
+        <h3 class="text-base md:text-lg font-bold tracking-tight text-white font-display">Discover More</h3>
+      </div>
+      <div id="home-infinite-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3"></div>
+      <div id="home-infinite-sentinel" class="w-full h-10 pointer-events-none" style="min-height: 40px;"></div>
+      <div id="home-infinite-loader" class="py-6 text-center text-xs text-zinc-400 flex items-center justify-center gap-2.5 transition-opacity" style="display: none;"><svg class="w-4 h-4 animate-spin text-[var(--accent,#ff69b4)] shrink-0" viewBox="0 0 24 24" fill="none"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path></svg><span>Discovering more animes...</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== BROWSE / THE LIBRARY PAGE ============== -->
+<section id="page-browse" class="page">
+  <div class="max-w-[1600px] mx-auto px-4 md:px-8 pt-6 md:pt-8 pb-16">
+    <div class="mb-6">
+      <h2 class="text-3xl md:text-4xl font-black font-display tracking-tight text-white">The Library</h2>
+    </div>
+
+    <!-- Filter Controls Row -->
+    <div class="flex flex-wrap items-center gap-2.5 mb-4">
+      <div id="library-type-pills" class="inline-flex items-center gap-0.5 p-1 rounded-full bg-white/[0.05] border border-white/[0.09] backdrop-blur-md overflow-x-auto no-scrollbar max-w-full">
+        <button type="button" data-lib-type="all" class="lib-type-btn active h-8 px-3.5 rounded-full text-xs font-bold transition cursor-pointer whitespace-nowrap">All</button>
+        <button type="button" data-lib-type="tv" class="lib-type-btn h-8 px-3.5 rounded-full text-xs font-semibold text-zinc-300 hover:text-white transition cursor-pointer whitespace-nowrap">TV</button>
+        <button type="button" data-lib-type="movie" class="lib-type-btn h-8 px-3.5 rounded-full text-xs font-semibold text-zinc-300 hover:text-white transition cursor-pointer whitespace-nowrap">Movies</button>
+        <button type="button" data-lib-type="ova" class="lib-type-btn h-8 px-3.5 rounded-full text-xs font-semibold text-zinc-300 hover:text-white transition cursor-pointer whitespace-nowrap">OVA</button>
+        <button type="button" data-lib-type="ona" class="lib-type-btn h-8 px-3.5 rounded-full text-xs font-semibold text-zinc-300 hover:text-white transition cursor-pointer whitespace-nowrap">ONA</button>
+        <button type="button" data-lib-type="special" class="lib-type-btn h-8 px-3.5 rounded-full text-xs font-semibold text-zinc-300 hover:text-white transition cursor-pointer whitespace-nowrap">Specials</button>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2.5 ml-auto w-full xl:w-auto">
+        <div class="relative flex-1 sm:flex-initial sm:w-56 md:w-64">
+          <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-500 text-xs pointer-events-none"></i>
+          <input id="browse-library-search" type="text" autocomplete="off" placeholder="Filter titles..." class="w-full h-10 bg-white/[0.04] hover:bg-white/[0.06] border border-white/[0.09] focus:border-white/25 rounded-full pl-9 pr-4 text-xs text-white placeholder-zinc-500 focus:outline-none transition" />
+        </div>
+
+        <select id="library-sort" class="lib-select h-10 rounded-full bg-white/[0.05] hover:bg-white/[0.08] border border-white/[0.09] px-3.5 pr-8 text-xs font-medium text-zinc-200 focus:outline-none cursor-pointer">
+          <option value="trending">Trending</option>
+          <option value="popularity">Popular</option>
+          <option value="rating">Highest Rated</option>
+          <option value="newest">Newest</option>
+        </select>
+
+        <select id="library-season" class="lib-select h-10 rounded-full bg-white/[0.05] hover:bg-white/[0.08] border border-white/[0.09] px-3.5 pr-8 text-xs font-medium text-zinc-200 focus:outline-none cursor-pointer">
+          <option value="">Any season</option>
+          <option value="winter">Winter</option>
+          <option value="spring">Spring</option>
+          <option value="summer">Summer</option>
+          <option value="fall">Fall</option>
+        </select>
+
+        <select id="library-year" class="lib-select h-10 rounded-full bg-white/[0.05] hover:bg-white/[0.08] border border-white/[0.09] px-3.5 pr-8 text-xs font-medium text-zinc-200 focus:outline-none cursor-pointer">
+          <option value="">Any year</option>
+        </select>
+
+        <select id="library-status" class="lib-select h-10 rounded-full bg-white/[0.05] hover:bg-white/[0.08] border border-white/[0.09] px-3.5 pr-8 text-xs font-medium text-zinc-200 focus:outline-none cursor-pointer">
+          <option value="">Any status</option>
+          <option value="airing">Airing</option>
+          <option value="finished">Finished</option>
+          <option value="upcoming">Upcoming</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Genre Filter Strip -->
+    <div class="flex gap-2 overflow-x-auto no-scrollbar pb-2 mb-3" id="browse-genres"></div>
+
+    <!-- Count -->
+    <div id="browse-count" class="text-xs font-medium text-zinc-400 mb-4 tabular-nums">Loading titles...</div>
+
+    <div id="ad-banner-browse" class="ad-banner-block my-4" style="display: none;"></div>
+    <div id="browse-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4"></div>
+    <div class="text-center mt-10 pb-10"><button id="browse-more" class="px-6 py-2.5 rounded-full bg-white/[0.08] hover:bg-white/[0.15] border border-white/10 text-white text-xs font-bold transition cursor-pointer">Load More</button></div>
+  </div>
+</section>
+
+<!-- Search Page replaced by Spotlight Search Overlay -->
+<section id="page-search" class="hidden"></section>
+
+<!-- ============== COLLECTIONS / LISTS PAGE ============== -->
+<section id="page-collections" class="page">
+  <div class="max-w-[1600px] mx-auto px-4 md:px-8 pt-6 md:pt-8 pb-16">
+    <!-- Collections Main View -->
+    <div id="collections-main-view">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-8 pb-5 border-b border-white/10">
+        <div class="flex flex-col items-center md:items-start text-center md:text-left gap-3">
+          <h2 class="text-2xl md:text-3xl font-black font-display tracking-tight text-white">Collections</h2>
+          <div class="md:hidden inline-flex items-center p-1 rounded-full bg-white/[0.06] border border-white/10 backdrop-blur-md">
+            <button type="button" onclick="setMobileLibraryPreference('collections')" class="h-8 px-4 rounded-full text-xs font-bold bg-white text-black shadow-sm transition cursor-pointer flex items-center gap-1.5">
+              <i class="fa-solid fa-folder-open text-[11px]"></i>
+              <span>Collections</span>
+            </button>
+            <button type="button" onclick="setMobileLibraryPreference('calendar')" class="h-8 px-4 rounded-full text-xs font-semibold text-zinc-300 hover:text-white transition cursor-pointer flex items-center gap-1.5">
+              <i class="fa-solid fa-calendar-days text-[11px]"></i>
+              <span>Calendar</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-center md:justify-end gap-2.5 flex-wrap">
+          <button id="new-collection" class="h-10 px-4 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs font-bold flex items-center gap-2 active:scale-95 transition cursor-pointer backdrop-blur-md">
+            <i class="fa-solid fa-plus text-xs"></i>
+            <span>New Collection</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Collections Grid -->
+      <div id="collections-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-5"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== COLLECTION DETAIL VIEW ============== -->
+<section id="page-collection" class="page">
+  <div class="max-w-[1600px] mx-auto px-4 md:px-8 pt-6" id="collection-detail"></div>
+</section>
+
+<!-- ============== ANIME DETAIL VIEW ============== -->
+<section id="page-anime" class="page">
+  <div id="anime-detail"></div>
+</section>
+
+<!-- ============== MANGA DETAIL VIEW ============== -->
+<section id="page-manga" class="page">
+  <div id="manga-detail" class="w-full pb-16"></div>
+</section>
+
+<!-- ============== STUDIO DETAIL VIEW ============== -->
+<section id="page-studio" class="page">
+  <div id="studio-detail" class="w-full pb-16"></div>
+</section>
+
+<!-- ============== LARPSCROLL PAGE (MOBILE & DESKTOP) ============== -->
+<section id="page-aniscroll" class="page fixed inset-0 z-50 bg-black overflow-hidden flex flex-col h-[100dvh]">
+  <!-- LarpScroll Top Floating Controls (No back button, no title; clear of center orb on mobile & navbar on desktop) -->
+  <header id="larpscroll-top-header" class="absolute top-0 md:top-16 inset-x-0 z-40 flex items-center justify-between px-3 md:px-8 py-3 pointer-events-none">
+    <button id="aniscroll-format-btn" onclick="cycleAniScrollFormat()" class="h-10 px-3.5 rounded-full glass bg-white/10 hover:bg-white/20 border border-white/15 text-white flex items-center gap-2 backdrop-blur-xl active:scale-90 transition-all cursor-pointer shadow-lg text-xs font-bold pointer-events-auto" title="Filter Video Format (Recommended / Shorts / Longform)">
+      <i id="aniscroll-format-icon" class="fa-solid fa-sparkles text-xs text-sky-400"></i>
+      <span id="aniscroll-format-label">Recommended</span>
+    </button>
+
+    <button id="aniscroll-sound-toggle-btn" onclick="toggleAniScrollSound()" class="w-10 h-10 rounded-full glass bg-white/10 hover:bg-white/20 border border-white/15 text-white flex items-center justify-center backdrop-blur-xl active:scale-90 transition-all cursor-pointer shadow-lg pointer-events-auto" title="Toggle Sound">
+      <i id="aniscroll-sound-icon" class="fa-solid fa-volume-high text-sm"></i>
+    </button>
+  </header>
+
+  <!-- Feed Viewport (Vertical Scroll Snap Doomscroll) -->
+  <div id="aniscroll-feed" class="flex-1 w-full h-full overflow-y-scroll snap-y snap-mandatory scroll-smooth no-scrollbar select-none relative bg-black">
+    <!-- Rendered dynamically by bootAniScroll() -->
+  </div>
+
+  <!-- Keyboard navigation hint overlay for desktop -->
+  <div class="hidden lg:flex absolute bottom-4 left-6 z-20 items-center gap-2 text-[10px] font-mono text-white/50 pointer-events-none select-none bg-black/40 px-3 py-1.5 rounded-xl backdrop-blur-md border border-white/10">
+    <span class="px-1.5 py-0.5 rounded bg-white/10 border border-white/10">↓ / ↑</span> Scroll
+    <span class="px-1.5 py-0.5 rounded bg-white/10 border border-white/10">Space</span> Pause
+    <span class="px-1.5 py-0.5 rounded bg-white/10 border border-white/10">M</span> Mute
+    <span class="px-1.5 py-0.5 rounded bg-white/10 border border-white/10">Double Tap</span> Like
+  </div>
+
+  <!-- The Anime Community Comments Drawer -->
+  <div id="aniscroll-comments-backdrop" class="fixed inset-0 z-[60] bg-black/70 backdrop-blur-sm hidden" onclick="closeAniScrollComments()"></div>
+  <aside id="aniscroll-comments-drawer" class="fixed inset-x-0 bottom-0 md:inset-y-0 md:right-0 md:left-auto md:w-[480px] z-[65] bg-[#0e0e11] border-t md:border-l border-white/15 rounded-t-3xl md:rounded-l-3xl md:rounded-tr-none shadow-2xl transition-transform duration-300 transform translate-y-full md:translate-x-full md:translate-y-0 flex flex-col max-h-[85vh] md:max-h-full h-[85vh] md:h-full">
+    <!-- Comments Header -->
+    <div class="flex items-center justify-between px-5 py-4 border-b border-white/10 bg-white/[0.02] shrink-0">
+      <div class="flex items-center gap-3">
+        <img id="aniscroll-comment-poster" src="" class="w-9 h-12 object-cover rounded-lg border border-white/15 shrink-0" alt="Poster" />
+        <div class="overflow-hidden">
+          <h4 id="aniscroll-comment-title" class="font-bold text-sm text-white truncate max-w-[220px] md:max-w-[280px]">Discussion</h4>
+          <p class="text-[11px] text-zinc-400 flex items-center gap-1.5">
+            <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            The Anime Community Discussion
+          </p>
+        </div>
+      </div>
+      <button onclick="closeAniScrollComments()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition active:scale-90 cursor-pointer">
+        <i class="fa-solid fa-xmark text-sm"></i>
+      </button>
+    </div>
+
+    <!-- The Anime Community Embed Target (div where comment section will be populated) -->
+    <div class="flex-1 overflow-y-auto p-4 relative text-white" id="aniscroll-comments-body">
+      <div id="anime-community-comment-section"></div>
+    </div>
+  </aside>
+</section>
+
+<!-- ============== SETTINGS PAGE (MOBILE) ============== -->
+<section id="page-settings" class="page w-full min-h-screen bg-[#060608] text-white md:hidden">
+  <div class="w-full px-4 pt-4 pb-3 sticky top-0 z-30 bg-[#060608]/95 backdrop-blur-xl border-b border-white/[0.07] shrink-0 space-y-3">
+    <div id="settings-mobile-top-header" class="flex items-center justify-between">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div id="settings-mobile-avatar-ring" class="w-8 h-8 rounded-full border border-white/15 bg-white/[0.04] overflow-hidden flex items-center justify-center shrink-0 text-xs text-zinc-300">
+          <i class="fa-regular fa-user"></i>
+        </div>
+        <div class="min-w-0">
+          <div class="text-sm font-bold text-white leading-tight">Settings</div>
+          <div id="settings-mobile-username" class="text-[11px] text-zinc-500 truncate leading-tight">Guest</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="settings-mobile-notif-btn" type="button" onclick="openMobileSettingsNotifications()" class="relative w-9 h-9 rounded-xl bg-white/[0.05] hover:bg-white/10 border border-white/10 text-zinc-200 hover:text-white flex items-center justify-center transition cursor-pointer" title="Notifications" aria-label="Notifications">
+          <i class="fa-regular fa-bell text-sm"></i>
+          <span id="settings-mobile-notif-dot" class="hidden absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-[var(--accent,#ff69b4)] ring-2 ring-[#060608]"></span>
+        </button>
+        <button onclick="go('home')" class="w-9 h-9 rounded-xl text-zinc-400 hover:text-white hover:bg-white/[0.06] flex items-center justify-center transition cursor-pointer" title="Close Settings">
+          <i class="fa-solid fa-xmark text-sm"></i>
+        </button>
+      </div>
+    </div>
+
+    <div id="settings-mobile-back-bar" class="hidden flex items-center justify-between gap-2">
+      <button onclick="showMobileSettingsGrid()" class="flex items-center gap-2 text-xs font-medium text-zinc-300 hover:text-white transition cursor-pointer py-1">
+        <i class="fa-solid fa-arrow-left text-xs"></i>
+        <span>Settings</span>
+      </button>
+      <h2 id="settings-mobile-current-title" class="text-sm font-bold text-white truncate"></h2>
+      <div class="w-10"></div>
+    </div>
+
+    <div id="settings-mobile-search-wrap" class="relative w-full">
+      <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-500 text-xs pointer-events-none"></i>
+      <input type="text" id="settings-filter-search" oninput="filterSettingsSearch(this.value)" placeholder="Search settings..." autocomplete="off" class="w-full bg-[#0d0d10] border border-white/[0.09] focus:border-white/25 rounded-xl pl-9 pr-9 py-2.5 text-xs text-white placeholder-zinc-500 focus:outline-none transition-colors">
+      <button id="settings-filter-clear" onclick="document.getElementById('settings-filter-search').value=''; filterSettingsSearch('');" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-white text-[10px] w-5 h-5 rounded-full bg-white/10 flex items-center justify-center">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+  </div>
+
+  <div class="w-full max-w-2xl mx-auto px-4 pt-4 pb-28">
+    <aside id="settings-nav" class="w-full flex flex-col gap-5"></aside>
+    <main id="settings-body-container" class="hidden w-full min-w-0">
+      <div id="settings-body" class="w-full space-y-4"></div>
+    </main>
+  </div>
+</section>
+
+<!-- ============== USER PROFILE PUBLIC PAGE ============== -->
+<section id="page-user-profile" class="page">
+  <div class="max-w-4xl mx-auto px-4 md:px-8 pt-6 pb-20">
+    <div id="user-profile-render-container" class="space-y-6">
+      <!-- Profile contents will be dynamically injected here -->
+    </div>
+  </div>
+</section>
+
+<!-- ============== GUIDE PAGE ============== -->
+<section id="page-guide" class="page">
+  <div class="max-w-[1600px] mx-auto px-4 md:px-8 pt-6 md:pt-8 pb-16">
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-white/10 pb-5 mb-6">
+      <div class="flex flex-col items-center md:items-start text-center md:text-left gap-3">
+        <h2 class="text-2xl md:text-3xl font-black font-display tracking-tight text-white">Calendar</h2>
+        <div class="md:hidden inline-flex items-center p-1 rounded-full bg-white/[0.06] border border-white/10 backdrop-blur-md">
+          <button type="button" onclick="setMobileLibraryPreference('collections')" class="h-8 px-4 rounded-full text-xs font-semibold text-zinc-300 hover:text-white transition cursor-pointer flex items-center gap-1.5">
+            <i class="fa-solid fa-folder-open text-[11px]"></i>
+            <span>Collections</span>
+          </button>
+          <button type="button" onclick="setMobileLibraryPreference('calendar')" class="h-8 px-4 rounded-full text-xs font-bold bg-white text-black shadow-sm transition cursor-pointer flex items-center gap-1.5">
+            <i class="fa-solid fa-calendar-days text-[11px]"></i>
+            <span>Calendar</span>
+          </button>
+        </div>
+      </div>
+      <div class="flex items-center justify-center md:justify-end gap-2 flex-wrap">
+        <div id="guide-active-day-badge" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-semibold text-zinc-200 w-fit">
+          <i class="fa-regular fa-calendar text-zinc-400 text-[11px]"></i>
+          <span id="guide-active-day-label">Today</span>
+        </div>
+        <button id="guide-refresh-btn" type="button" onclick="forceRefreshReanimeSchedule()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 text-xs font-semibold text-zinc-200 hover:text-white transition cursor-pointer" title="Reload Calendar">
+          <i class="fa-solid fa-rotate-right text-[11px]"></i>
+          <span>Reload</span>
+        </button>
+      </div>
+    </div>
+    
+    <div id="guide-loading" class="py-16 text-center">
+      <i class="fa-solid fa-circle-notch fa-spin text-lg text-white mb-2"></i>
+      <div class="text-xs text-white font-semibold font-sans">Loading schedule...</div>
+    </div>
+    
+    <div id="guide-content" class="hidden flex flex-col md:flex-row gap-6 items-start">
+      <!-- Weekdays Tab Selector -->
+      <div class="flex overflow-x-auto no-scrollbar md:flex-col gap-2 w-full md:w-56 shrink-0 px-0.5 pb-3 md:pb-0 md:pr-5 md:border-r border-white/10 snap-x" id="guide-day-tabs"></div>
+      
+      <!-- Airing Cards Grid -->
+      <div class="flex-1 min-w-0 w-full">
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4" id="guide-shows-list"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- House page removed: app now lands directly on Home -->
+
+<!-- ============== PLAYER REMOVED (REDIRECTS TO /player.html) ============== -->
+<section id="page-player" class="page hidden"></section>
+
+</main>
+
+<!-- Edge Swipe Back/Forward Indicators -->
+<div id="edge-swipe-left" class="edge-swipe-indicator edge-swipe-left" aria-hidden="true">
+  <i class="fa-solid fa-arrow-left"></i>
+</div>
+<div id="edge-swipe-right" class="edge-swipe-indicator edge-swipe-right" aria-hidden="true">
+  <i class="fa-solid fa-arrow-right"></i>
+</div>
+
+<!-- ============== FOOTER ============== -->
+<footer id="site-footer" class="hidden md:block w-full border-t border-white/5 pt-6 pb-6 mt-auto bg-black/40 relative z-20" style="">
+  <div class="max-w-[1600px] mx-auto px-4 md:px-8 text-[10px] text-chl-mute flex flex-col md:flex-row justify-between items-end gap-3 relative pb-0">
+    <div class="flex flex-col gap-1.5 pb-6">
+      <span class="font-bold text-white text-[11px] tracking-wider uppercase"><span data-brand="app">AniCry</span> Build 2.3 • Powered by ToonUI 4.0</span>
+      <span class="flex flex-wrap items-center gap-1.5 leading-relaxed text-zinc-400">
+        <i class="fa-solid fa-shield-halved text-[9px] text-[var(--accent)] mr-0.5"></i>
+        <span>AniCry is an open-source anime library, tracking and indexing platform</span>
+      </span>
+    </div>
+    <div class="shrink-0 relative h-20 w-48 overflow-visible flex items-end">
+      <img src="https://static.wikia.nocookie.net/bohaterowie/images/f/fb/Micchon_Shikimori_Render.png/revision/latest?cb=20230804174116&amp;path-prefix=pl" class="absolute bottom-0 right-4 w-auto h-[220px] object-contain select-none pointer-events-none z-10" alt="Mascot">
+    </div>
+  </div>
+</footer>
+
+<!-- ============== MODAL OVERLAYS ============== -->
+<div id="modal-root"></div>
+<div id="ctx-root"></div>
+<div id="notif-panel" class="fixed z-[120] w-80 max-w-full glass-strong rounded-2xl p-4 shadow-xl opacity-0 pointer-events-none scale-95 transition-all duration-300 ease-out"></div>
+<div id="magic-ctx-root"></div>
+<div id="dynamic-alert-floating" class="dynamic-alert-floating" data-active="false" data-alert-type="sticky" aria-live="polite"></div>
+<div id="toast-root" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-[200] pointer-events-none"></div>
+
+
+<!-- ============== HUMAN VERIFICATION / VPN & ANTI-BOT GATE ============== -->
+<div id="vpn-block-modal" class="fixed inset-0 bg-black/95 z-[1000] flex items-center justify-center p-4 hidden backdrop-blur-md">
+  <div class="modal-panel w-full max-w-md glass-strong rounded-3xl p-6 border border-white/10 text-center text-white flex flex-col gap-4 max-h-[92vh] overflow-y-auto">
+    <div id="v-step-1" class="space-y-4">
+      <div class="w-14 h-14 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-amber-400 flex items-center justify-center text-xl mx-auto">
+        <i class="fa-solid fa-shield-halved"></i>
+      </div>
+      <div>
+        <h3 id="sec-gate-title" class="text-lg font-black tracking-tight font-display">Security Verification Required</h3>
+        <p id="sec-gate-desc" class="text-xs text-zinc-400 mt-1.5 leading-relaxed font-sans">
+          Please complete the quick security check below to continue using AniCry.
+        </p>
+      </div>
+      <div class="p-3 bg-zinc-950/60 rounded-xl border border-white/5 text-[10px] text-zinc-400 font-mono text-left space-y-1" id="vpn-diagnostic-log">
+        <div>Ready to verify...</div>
+      </div>
+      <button type="button" class="btn btn-primary w-full py-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 shadow-glow cursor-pointer" onclick="runBrowserEnvironmentCheck()">
+        <i class="fa-solid fa-shield-check"></i>
+        <span>Start Verification</span>
+      </button>
+    </div>
+
+    <div id="v-step-2" class="space-y-4 hidden">
+      <div class="w-14 h-14 rounded-2xl bg-indigo-500/10 border border-indigo-500/30 text-indigo-400 flex items-center justify-center text-xl mx-auto">
+        <i class="fa-solid fa-circle-notch animate-spin"></i>
+      </div>
+      <h3 class="text-base font-black tracking-tight font-display">Verifying Request</h3>
+      <div class="p-3 bg-zinc-950/60 rounded-xl border border-white/5 text-[10px] text-zinc-400 font-mono text-left h-32 overflow-y-auto space-y-1.5" id="v-verification-logs"></div>
+    </div>
+
+    <div id="v-step-3" class="space-y-4 hidden">
+      <div class="w-14 h-14 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-amber-400 flex items-center justify-center text-xl mx-auto">
+        <i class="fa-solid fa-robot"></i>
+      </div>
+      <div>
+        <h3 id="sec-captcha-heading" class="text-base font-black tracking-tight font-display">Verification Check</h3>
+        <p id="sec-captcha-sub" class="text-xs text-zinc-400 mt-1">Complete the verification check to continue.</p>
+      </div>
+      <div class="p-4 bg-zinc-950/70 rounded-2xl border border-white/10 space-y-3">
+        <div class="flex items-center justify-center gap-3">
+          <span class="text-xl font-black tracking-widest font-mono text-white" id="v-math-equation">12 + 15</span>
+          <span class="text-zinc-500 font-bold">=</span>
+          <input type="number" id="v-math-answer" class="w-20 bg-zinc-900 border border-white/15 rounded-xl px-2.5 py-2 font-bold font-mono text-center text-white focus:outline-none focus:border-indigo-400" placeholder="?">
+        </div>
+        <div id="sec-cursor-status" class="hidden text-[10px] font-mono text-zinc-400"></div>
+      </div>
+      <div id="sec-captcha-error" class="text-[11px] text-rose-400 hidden"></div>
+      <button type="button" class="btn btn-primary w-full py-2.5 rounded-xl text-xs font-bold cursor-pointer" onclick="submitMathAnswer()">Submit</button>
+    </div>
+
+    <div id="v-step-4" class="space-y-4 hidden">
+      <div class="w-14 h-14 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 flex items-center justify-center text-xl mx-auto">
+        <i class="fa-solid fa-hand-pointer"></i>
+      </div>
+      <div>
+        <h3 class="text-base font-black tracking-tight font-display">1-Minute Active UI Verification</h3>
+        <p class="text-xs text-zinc-400 mt-1">Interact with the pad below (move, click, scroll, or tap keys) until the timer finishes so our server can verify you are human.</p>
+      </div>
+      <div id="sec-interact-pad" tabindex="0" class="w-full h-28 rounded-2xl bg-zinc-950/80 border border-dashed border-white/20 flex flex-col items-center justify-center gap-2 cursor-crosshair select-none active:border-emerald-400/60">
+        <div class="text-2xl font-black font-mono text-white" id="sec-interact-timer">60s</div>
+        <div class="text-[10px] font-mono text-zinc-400" id="sec-interact-stats">Interactions: 0 / 12 min</div>
+      </div>
+      <div class="w-full h-2 rounded-full bg-white/10 overflow-hidden">
+        <div id="sec-interact-progress" class="h-full bg-emerald-400 transition-all duration-300" style="width: 0%;"></div>
+      </div>
+      <div id="sec-decision-status" class="text-[11px] font-mono text-zinc-400">Keep interacting while the countdown runs…</div>
+      <button type="button" id="sec-decision-btn" disabled class="w-full py-2.5 rounded-xl bg-white/10 text-zinc-500 text-xs font-bold cursor-not-allowed transition" onclick="requestSecurityDecision()">Waiting for 60s verification…</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============== VR PASSTHROUGH FLOATING CONTROL DOCK ============== -->
+<div id="vr-passthrough-bar" class="hidden" role="toolbar" aria-label="VR Passthrough Controls">
+  <button type="button" id="vr-drag-handle" class="vr-bar-btn vr-drag-grip" title="Hold and drag to move VR navbar" aria-label="Drag VR controls">
+    <i class="fa-solid fa-grip-vertical"></i>
+  </button>
+  <button type="button" class="vr-bar-btn" onclick="go('home')" title="Home"><i class="fa-solid fa-house"></i></button>
+  <button type="button" class="vr-bar-btn" onclick="openSpotlightSearch()" title="Search"><i class="fa-solid fa-magnifying-glass"></i></button>
+  <button type="button" class="vr-bar-btn" onclick="go('collections')" title="Collections"><i class="fa-solid fa-folder-open"></i></button>
+  <button type="button" class="vr-bar-btn" onclick="openSettingsOverlay('accessibility')" title="Settings"><i class="fa-solid fa-sliders"></i></button>
+  <span class="vr-bar-divider" aria-hidden="true"></span>
+  <button type="button" id="vr-dim-btn" class="vr-bar-btn" onclick="window.toggleVRRoomDim()" title="Dim room around player"><i class="fa-solid fa-moon"></i></button>
+  <button type="button" id="vr-focus-btn" class="vr-bar-btn" onclick="window.toggleVRHideOtherDisplays()" title="Turn off other displays"><i class="fa-solid fa-eye-slash"></i></button>
+  <button type="button" id="vr-navmode-btn" class="vr-bar-btn" onclick="window.toggleVRNavbarMode()" title="Switch mobile/desktop VR controls"><i class="fa-solid fa-mobile-screen"></i></button>
+  <button type="button" class="vr-bar-btn" onclick="window.resetVRChunkPositions()" title="Reset chunk layout"><i class="fa-solid fa-rotate-left"></i></button>
+  <button type="button" class="vr-bar-btn vr-exit-btn" onclick="window.exitVRPassthroughMode()" title="Exit VR Mode"><i class="fa-solid fa-xmark"></i></button>
+</div>
+<div id="vr-room-dimmer" class="hidden" aria-hidden="true"></div>
+
+<!-- ============== TV MODE COLLAPSIBLE SIDEBAR ============== -->
+<aside id="tv-sidebar" class="hidden" aria-label="TV Navigation Sidebar" data-expanded="false">
+  <div class="tv-sb-brand">
+    <i class="fa-solid fa-tv text-base"></i>
+    <span class="tv-sb-label" data-brand="app">AniCry</span>
+  </div>
+  <nav class="tv-sb-nav">
+    <button type="button" class="tv-sb-item" data-tv-nav="home" onclick="go('home')"><i class="fa-solid fa-house"></i><span class="tv-sb-label">Home</span></button>
+    <button type="button" class="tv-sb-item" data-tv-nav="browse" onclick="go('browse')"><i class="fa-solid fa-compass"></i><span class="tv-sb-label">Browse</span></button>
+    <button type="button" class="tv-sb-item" data-tv-nav="search" onclick="openSpotlightSearch()"><i class="fa-solid fa-magnifying-glass"></i><span class="tv-sb-label">Search</span></button>
+    <button type="button" class="tv-sb-item" data-tv-nav="collections" onclick="go('collections')"><i class="fa-solid fa-folder-open"></i><span class="tv-sb-label">Collections</span></button>
+    <button type="button" class="tv-sb-item" data-tv-nav="guide" onclick="openGuide()"><i class="fa-solid fa-calendar-days"></i><span class="tv-sb-label">Calendar</span></button>
+    <button type="button" class="tv-sb-item" data-tv-nav="aniscroll" onclick="go('aniscroll')"><i class="fa-solid fa-play"></i><span class="tv-sb-label">CryScroll</span></button>
+    <button type="button" class="tv-sb-item" data-tv-nav="settings" onclick="openSettingsOverlay('accessibility')"><i class="fa-solid fa-gear"></i><span class="tv-sb-label">Settings</span></button>
+  </nav>
+  <div class="tv-sb-foot">
+    <div id="tv-input-mode-pill" class="tv-sb-mode" title="Active control input"><i class="fa-solid fa-gamepad"></i><span class="tv-sb-label">TV Remote</span></div>
+    <button type="button" class="tv-sb-item" onclick="window.setAccessibilityMode('high-contrast', false, 'accessibility')"><i class="fa-solid fa-right-from-bracket"></i><span class="tv-sb-label">Exit TV</span></button>
+  </div>
+</aside>
+
+<!-- ============== TV MODE BUILT-IN ON-SCREEN KEYBOARD ============== -->
+<div id="tv-osk-overlay" class="hidden" role="dialog" aria-label="TV Keyboard">
+  <div class="tv-osk-shell">
+    <div class="tv-osk-top">
+      <div class="tv-osk-display-wrap">
+        <i class="fa-solid fa-keyboard text-zinc-400"></i>
+        <input id="tv-osk-preview" type="text" readonly placeholder="Type using TV keyboard or Voice…" />
+      </div>
+      <button type="button" id="tv-osk-voice-btn" class="tv-osk-util" title="Voice input"><i class="fa-solid fa-microphone"></i></button>
+      <button type="button" id="tv-osk-close-btn" class="tv-osk-util" title="Close keyboard"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div id="tv-osk-keys" class="tv-osk-keys"></div>
+  </div>
+</div>
+
+<!-- ============== SPATIAL+ LIVE MATH CLICK WAVE CANVAS ============== -->
+<canvas id="spatial-click-canvas" aria-hidden="true"></canvas>
+
+
+
+
+
+<script>if(location.hostname==="localhost"||location.hostname==="127.0.0.1"||location.hostname.includes("ais-dev")||location.hostname.includes("run.app")){navigator.serviceWorker?.getRegistrations?.().then(rs=>rs.forEach(r=>r.unregister())).catch(()=>{});}</script>
+<script src="./js/anicry-config.js?v=7"></script>
+<script src="script.js?v=7"></script>
+<script src="./js/liteanime-adapter.js?v=7"></script></body></html>

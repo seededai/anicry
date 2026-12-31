@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "edition": "hosted",
+  "branding": {
+    "appName": "AniCry",
+    "aiName": "CryAI",
+    "scrollName": "CryScroll",
+    "tagline": "AniCry is an open-source anime library, tracking and indexing platform.",
+    "faviconText": "AC",
+    "accentColor": "#ff69b4",
+    "accentColor2": "#ff82cd",
+    "theme": "pitch"
+  },
+  "providers": {
+    "defaultIdProvider": "tmdb",
+    "heroSource": "LiteAnime",
+    "enableTmdb": true,
+    "enableLiteAnime": true,
+    "enableCryAI": true,
+    "enableOfflineCatalog": true,
+    "includePlayerInExports": false
+  },
+  "liteAnime": {
+    "origin": "https://anilarp.ai.studio",
+    "clientId": "lac_4ab1b055c202defcb7318d519c7a5fa84835",
+    "scopes": "watchlist:read",
+    "lexieConsentVersion": "2026-12-27"
+  },
+  "features": {
+    "enableProfiles": false,
+    "enableVRMode": false,
+    "enableNotifications": true,
+    "enableDeviceSync": true,
+    "enablePromptAssist": true,
+    "enableOfflineMode": false,
+    "showUpdatesOnBoot": true
+  },
+  "controls": {
+    "allowDevTools": true,
+    "allowVoiceSearch": true,
+    "allowImageSearch": true,
+    "allowCrySync": true,
+    "allowDownloads": true,
+    "allowPwaInstall": true,
+    "disabledCategories": []
+  },
+  "offline": {
+    "autoCacheMetadata": true,
+    "autoCachePosters": true,
+    "autoCacheProgress": true,
+    "maxStorageMB": 150
+  }
+}
